@@ -691,8 +691,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 /* === 앱 기능 통합 슬라이드: 폰이 좌측으로 빠지며 다음 단계 === */
 .mnw .tilt .tp{top:150px}
 .mnw .tp{transition:none}
-.mnw .tp-scr .scs{position:absolute;left:0;top:0;width:720px;height:1520px;opacity:0;transition:opacity .55s ease}
-.mnw .tp-scr .scs.on{opacity:1}
+.mnw .tp-scr{background:#F4F6FA}
+.mnw .tp-scr .scs{position:absolute;left:0;top:0;width:720px;height:1520px;opacity:0;z-index:1;transition:opacity .55s ease}
+.mnw .tp-scr .scs.on{opacity:1;z-index:2}
+.mnw .tp-scr .scs.pv{opacity:1;z-index:1;transition:none}
 .mnw .tp-scr .scs .sc{transform:scale(2);transform-origin:0 0}
 .mnw .tilt .pg{position:absolute;left:0;top:0;width:1920px;height:1080px;transition:transform 1.5s cubic-bezier(.65,0,.35,1),opacity 1s ease}
 .mnw .tilt .pgA .pf{left:1010px}
@@ -3620,7 +3622,7 @@ const tlSecs=$$('.tilt');const tlSt=new Map(tlSecs.map(x=>[x,0]));
 function tlSet(sec,n){const N=+sec.dataset.n;n=Math.max(0,Math.min(N-1,n));tlSt.set(sec,n);sec.dataset.step=n;sec.dataset.ph=n>=3?2:1;
   $$('.tl-it',sec).forEach(e=>e.classList.toggle('on',+e.dataset.g===n));
   const i1=Math.min(n,2),i2=Math.max(n-3,0);
-  const sc=(sel,i)=>$$(sel+' .scs',sec).forEach((e,k)=>e.classList.toggle('on',k===i));
+  const sc=(sel,i)=>{const L=$$(sel+' .scs',sec);const cur=L.findIndex(e=>e.classList.contains('on'));if(cur===i)return;L.forEach((e,k)=>{e.classList.toggle('pv',k===cur);e.classList.toggle('on',k===i)});clearTimeout(L._t);L._t=setTimeout(()=>L.forEach(e=>e.classList.toggle('pv',false)),700)};
   sc('.pgA .pf',i1);sc('.pgA .pb',i1);sc('.pgB .pf',i2);sc('.pgB .pb',i2)}
 const curTl=()=>slides[cur].classList.contains('tilt')?slides[cur]:null;
 const saItems=$$('.al-it',solSec),saGrps=$$('.al-grp',solSec);let sai=0;
