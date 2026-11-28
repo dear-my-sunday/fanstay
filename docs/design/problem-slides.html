@@ -469,12 +469,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .td-up .td-pill{margin-top:-17px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.85);font-size:18px;font-weight:600;letter-spacing:-.2px;color:var(--h2);white-space:nowrap;box-shadow:0 4px 16px rgba(60,100,180,.12)}
 .mnw .td-up .td-pill b{color:#2A66C9;font-weight:700}
 .mnw .td-up2 .td-cv{top:-14px}
-.mnw .tam .rp{position:absolute;left:50%;top:320px;width:1576px;height:1520px;margin-left:-788px;border-radius:50%;opacity:0;filter:blur(7px);
-  background:radial-gradient(ellipse closest-side,rgba(150,205,255,0) 86%,rgba(150,205,255,.4) 95%,rgba(150,205,255,0) 100%)}
-.mnw .slide.on.tam .rp{animation:mkripple 6.6s cubic-bezier(.25,.6,.3,1) var(--r) infinite}
-.mnw .slide.on.tam .tdm.d1{animation:mkbreath 7s ease-in-out 2.2s infinite}
-.mnw .tdm.d3::after{content:"";position:absolute;left:50%;bottom:-120px;width:620px;height:300px;margin-left:-310px;border-radius:50%;background:radial-gradient(ellipse 50% 55% at 50% 50%,rgba(96,200,255,.5) 0%,rgba(96,200,255,.16) 50%,rgba(96,200,255,0) 74%);pointer-events:none;z-index:0}
-.mnw .slide.on.tam .tdm.d3::after{animation:mkcy 4.6s ease-in-out 2.4s infinite}
+.mnw .tam .rp{position:absolute;left:50%;top:320px;width:1576px;height:1520px;margin-left:-788px;border-radius:50%;opacity:0;filter:blur(9px);
+  background:radial-gradient(ellipse closest-side,rgba(150,205,255,0) 86%,rgba(150,205,255,.22) 95%,rgba(150,205,255,0) 100%)}
+.mnw .slide.on.tam .rp{animation:tamripple 6.6s cubic-bezier(.25,.6,.3,1) var(--r) infinite}
+@keyframes tamripple{0%{transform:scale(.99);opacity:0}20%{opacity:.55}100%{transform:scale(1.2);opacity:0}}
+.mnw .slide.on.tam .tdm.d1{animation:mkbreath 7s ease-in-out .8s infinite}
+.mnw .tdm.d3::after{content:"";position:absolute;left:50%;bottom:-120px;width:620px;height:300px;margin-left:-310px;border-radius:50%;background:radial-gradient(ellipse 50% 55% at 50% 50%,rgba(96,200,255,.34) 0%,rgba(96,200,255,.11) 50%,rgba(96,200,255,0) 74%);pointer-events:none;z-index:0}
+.mnw .slide.on.tam .tdm.d3::after{animation:mkcy 4.6s ease-in-out .9s infinite}
 @keyframes cvtw{0%,100%{opacity:.15}50%{opacity:1}}
 .mnw .slide.on .cv-stars circle:nth-child(4n){animation:cvtw 3.2s ease-in-out infinite}
 .mnw .slide.on .cv-stars circle:nth-child(4n+1){animation:cvtw 4.6s ease-in-out infinite .8s}
@@ -3152,7 +3153,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   <div class="kick rv">시장 규모</div>
   <div class="ttl rv" style="--i:1">방한 외국인 1,894만 명에서 시작해요</div>
   <div class="tmd">
-    <i class="rp" style="--r:3s"></i><i class="rp" style="--r:5.2s"></i><i class="rp" style="--r:7.4s"></i>
+    <i class="rp" style="--r:.4s"></i><i class="rp" style="--r:2.6s"></i><i class="rp" style="--r:4.8s"></i>
     <div class="tdm d1 rv" style="--i:2"><div class="td-r"><div class="td-l"><b>TAM</b><i>전체 시장</i></div><div class="td-v"><strong>1,894만 명</strong><small>2025년 방한 외래관광객 전체</small></div></div>
       <div class="tdm d2 rv" style="--i:4"><div class="td-up"><svg class="td-cv" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 5 6-5"/><path d="M6 12l6 5 6-5"/></svg><span class="td-pill">중국 548만명 + 일본 365만명 = <b>913만명</b></span></div><div class="td-r"><div class="td-l"><b>SAM</b><i>공략 가능 시장</i></div><div class="td-v"><strong>45.7만 명</strong><small>중국/일본 관광객의 5%가 공연 목적으로 가정</small></div></div>
         <div class="tdm d3 rv" style="--i:6"><div class="td-up td-up2"><svg class="td-cv" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 5 6-5"/><path d="M6 12l6 5 6-5"/></svg></div><div class="td-r"><div class="td-l"><b>SOM</b><i>확보 가능 시장</i></div><div class="td-v"><strong>약 1.4만 명<em>/년</em></strong><small>공연 목적 방문자의 3%를 가정</small></div></div></div>
