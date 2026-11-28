@@ -598,14 +598,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .ad-sc.on{opacity:1}
 /* 슬라이드 2 */
 .mnw .appd .foot,.mnw .appd .foot span{color:rgba(255,255,255,.62);z-index:6}
+.mnw .ph.lg{width:376px;height:776px;border-radius:56px;padding:8px}
+.mnw .ph.lg .ph-s{width:360px;height:760px;border-radius:48px}
+.mnw .ph.lg .sc{transform:none}
+.mnw .jrn .sc-stamp .im{height:150px;width:120px}
+.mnw .jrn .sc-stamp{padding:12px}
+.mnw .jrn .sc-stamp .im span{display:none}
+.mnw .jrn .sc-stamp .im b{font-size:11px;color:#fff;z-index:2}
+.mnw .jrn .sc-stamp .im em,.mnw .jrn .sc-stamp .im span{z-index:2}
+.mnw .jrn .sc-stamp .im b{font-size:11px}
+.mnw .jrn .sc-stamp .im span{width:36px;height:36px;font-size:7px}
+.mnw .jy-tx p{max-width:500px}
 .mnw .jrn .jy-ln{position:absolute;left:calc(-1*var(--ox,0px));top:0;pointer-events:none}
 .mnw .jrn .jy-cs{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
-.mnw .jy-c{position:absolute;width:440px;opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .9s var(--ease)}
+.mnw .jy-c{position:absolute;width:580px;opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .9s var(--ease)}
 .mnw .jy-c.vis{opacity:1;transform:none}
-.mnw .jy-c:nth-child(1){left:180px;top:330px}
-.mnw .jy-c:nth-child(2){left:740px;top:270px}
-.mnw .jy-c:nth-child(3){left:1300px;top:210px}
-.mnw .jy-ph{position:relative;width:300px;height:420px;margin:0 auto;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.mnw .jy-c:nth-child(1){left:330px;top:290px}
+.mnw .jy-c:nth-child(2){left:1010px;top:226px}
+.mnw .jy-ph{position:relative;width:376px;height:500px;margin:0 auto;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
 .mnw .jy-ph .ph{box-shadow:0 30px 60px rgba(30,60,140,.22),inset 0 0 0 2px #2B3552}
 .mnw .jy-tx{margin-top:16px;text-align:center;word-break:keep-all}
 .mnw .jy-tx span{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--blue-100);color:var(--blue);font-size:17px;font-weight:700}
@@ -3339,28 +3349,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   <div class="foot"><span></span><span>00 / 00</span></div>
 </section>
 
-<section class="slide dash appd" data-id="appday" data-no="12">
-  <div class="ad-bg"></div>
-  <div class="kick rv" style="color:rgba(255,255,255,.62)">앱 기능 · 공연 당일</div>
-  <div class="ttl rv" style="--i:1;color:#fff">공연장 안에서도 길을 잃지 않아요</div>
-  <div class="ad-cs rv" style="--i:2">
-<div class="ad-c on" data-i="0"><i>01</i><div><b>짐을 맡기고 가볍게 입장해요</b><p>숙소에서 셔틀로 와서, 부스에 짐을 맡기고 입장 지연을 줄여요.</p></div></div>
-<div class="ad-c" data-i="1"><i>02</i><div><b>입장 게이트와 좌석까지 안내해요</b><p>공연장 안팎의 위치를 한눈에 보고, 길을 헤매지 않아요.</p></div></div>
-<div class="ad-c" data-i="2"><i>03</i><div><b>안내를 내 언어로 보여줘요</b><p>스태프 안내를 통역해서, 외국인 관객도 입장에서 멈추지 않아요.</p></div></div>
-  </div>
-  <div class="ad-ph rv" style="--i:3"><div class="ph"><div class="ph-s"><div class="ad-sc on"><div class="sc"><i class="isl"></i><div class="sc-h">짐 보관<small>숙소에서 셔틀로 와서 부스에 맡겨요</small></div><div class="sc-card"><div class="sc-row"><div class="sc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B6575" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v5M15 11v5"/></svg></div><div class="sc-tt"><b>캐리어</b><small>대형 · 개당 ₩5,000</small></div><div class="sc-st"><u>−</u><em>1</em><u class="p">+</u></div></div><div class="sc-row"><div class="sc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B6575" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.2 6-5.2s6 1.9 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M16.6 14.8c2.4.2 4.4 1.8 4.4 4.4"/></svg></div><div class="sc-tt"><b>응원봉 · 굿즈 가방</b><small>소형 · 개당 ₩3,000</small></div><div class="sc-st"><u>−</u><em>2</em><u class="p">+</u></div></div></div><div class="sc-lab">찾는 시간</div><div class="sc-opts"><div class="on"><b>공연 종료 후</b><small>22:30까지</small><i>✓</i></div><div><b>체크인 전후</b><small>17:00–22:30</small></div></div><div class="sc-cta">짐 맡기기 예약</div></div></div><div class="ad-sc"><div class="sc"><i class="isl"></i><div class="sc-h">공연장 지도<small>게이트 · 좌석 · 부스를 한눈에</small></div><div class="sc-card sc-map"><svg viewBox="0 0 320 330" width="320" height="330"><ellipse cx="160" cy="175" rx="150" ry="132" fill="#F7F8FB" stroke="#1B2A4A" stroke-width="1.6"/><ellipse cx="160" cy="175" rx="124" ry="106" fill="#EDEFF5" stroke="#C5CCDB" stroke-width="1.2"/><ellipse cx="160" cy="175" rx="92" ry="78" fill="#FFFFFF" stroke="#D3D9E6" stroke-width="1.2"/><g stroke="#D3D9E6" stroke-width="1"><path d="M160 69V97M160 253V281M36 175H68M252 175H284M72 100l22 20M248 100l-22 20M72 250l22-20M248 250l-22-20"/></g><rect x="112" y="150" width="96" height="22" rx="8" fill="#E1E6F0" stroke="#C5CCDB"/><rect x="112" y="178" width="96" height="22" rx="8" fill="#E1E6F0" stroke="#C5CCDB"/><rect x="128" y="206" width="64" height="20" rx="6" fill="#1B2A4A"/><text x="160" y="220" fill="#fff" font-size="10" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">STAGE</text><g><rect x="122" y="46" width="76" height="22" rx="11" fill="#1B2A4A"/><text x="160" y="61" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">1 GATE 북문</text></g><g><rect x="250" y="164" width="56" height="22" rx="11" fill="#1B2A4A"/><text x="278" y="179" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">2 GATE</text></g><g><rect x="118" y="293" width="84" height="22" rx="11" fill="#1B2A4A"/><text x="160" y="308" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">3 GATE 남문</text></g><g><rect x="14" y="164" width="56" height="22" rx="11" fill="#1B2A4A"/><text x="42" y="179" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">4 GATE</text></g><circle cx="48" cy="40" r="26" fill="#3182F6" opacity=".16"/><circle cx="48" cy="40" r="16" fill="#3182F6"/><rect x="40" y="33" width="16" height="15" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><g><rect x="2" y="2" width="92" height="22" rx="11" fill="#1B2A4A"/><text x="48" y="17" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">짐 보관 부스</text></g></svg></div><div class="sc-legend"><span><i style="background:#3182F6"></i>짐 보관</span><span><i style="background:#6F5FDB"></i>만남 장소</span><span><i style="background:#23996F"></i>셔틀</span></div><div class="sc-card sc-inf"><i></i><div><b>짐 보관 부스</b><small>정문 앞 광장 · 도보 3분</small></div><em>길 안내</em></div></div></div><div class="ad-sc"><div class="sc"><i class="isl"></i><div class="sc-h">현장 안내<small>스태프 안내를 내 언어로</small></div><div class="sc-bub"><small>현장 스태프 · 한국어</small><b>2층 계단 쪽으로 이동해 주세요. 티켓을 미리 꺼내 주세요.</b></div><div class="sc-bub en"><small>English</small><b>Please move toward the stairs to the 2nd floor. Have your ticket ready.</b></div><div class="sc-bar">외국어 가이드 호출<em>연결됨</em></div></div></div></div></div></div>
-  <div class="foot"><span></span><span>00 / 00</span></div>
-</section>
-
-<section class="slide dash jrn" data-id="journey" data-no="13">
+<section class="slide dash jrn" data-id="journey" data-no="12">
   <div class="glowtop"></div>
-  <div class="kick rv">앱 기능 · 여행 중부터 이후까지</div>
+  <div class="kick rv">앱 기능</div>
   <div class="ttl rv" style="--i:1">공연이 끝나도 여행은 이어져요</div>
-  <svg class="jy-ln" viewBox="0 0 1920 1080" width="1920" height="1080" fill="none"><g stroke="#8FAEE8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 11"><path d="M610 640 C650 640 690 610 716 580"/><path d="M1170 580 C1210 580 1250 550 1276 520"/></g><g stroke="#8FAEE8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M706 574l12 8-4 14"/><path d="M1266 514l12 8-4 14"/></g></svg>
+  <svg class="jy-ln" viewBox="0 0 1920 1080" width="1920" height="1080" fill="none"><g stroke="#8FAEE8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 11"><path d="M880 640 C940 640 980 590 1010 540"/></g><g stroke="#8FAEE8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1000 534l14 6-2 15"/></g></svg>
   <div class="jy-cs">
-<div class="jy-c vis" data-k="0"><div class="jy-ph"><div class="ph sm"><div class="ph-s"><div class="sc"><i class="isl"></i><div class="sc-h">소모임<small>생일카페 · 전시 · 뒷풀이</small></div><div class="sc-ban"><span class="t1">생일카페</span><span class="t2">티켓 인증 팬</span></div><div class="sc-mt"><b>2026 길동 생일카페 투어</b><small>12.20 (일) 11:00 · 서울 마포구 홍대</small><div class="sc-av"><i style="background:#D9EAFD;color:#2F73E0">M</i><i style="background:#FCE4E8;color:#DB5B77">Y</i><i style="background:#D9F2E7;color:#23996F">S</i><em>3 / 8명 확정</em><u>5자리 남음</u></div></div><div class="sc-lab">오늘의 동선</div><div class="sc-tl"><div class="it"><i style="background:linear-gradient(135deg,#FCE4E8,#E6E2FA)"></i><div><small>09:00</small><b>홍길동 생일 플라워샵</b><span>도보 8분</span></div></div><div class="it"><i style="background:linear-gradient(135deg,#FFF1CC,#FCE4E8)"></i><div><small>11:00</small><b>생일카페 입장</b><span>도보 5분</span></div></div></div></div></div></div></div><div class="jy-tx"><span>한국 여행 중</span><b>소모임으로 시작해요</b><p>모임을 올리면 같은 팬이 신청하고, 주최자가 확정해요. 하루 동선도 시간대별로 짜요.</p></div></div>
-<div class="jy-c" data-k="1"><div class="jy-ph"><div class="ph sm"><div class="ph-s"><div class="sc"><i class="isl"></i><div class="sc-h">방한 추억<small>사진이 우표로 남아요</small></div><div class="sc-stamp"><div class="im"><em>KOREA</em><b>SEOUL 2026</b><span>SEOUL<br>12.20</span></div></div><div class="sc-mini"><i class="r1"></i><i class="r2"></i><i class="g1"></i><i class="g2"></i><svg viewBox="0 0 300 150" width="300" height="150"><path d="M60 110 C110 100 140 80 170 70 S230 40 252 34" fill="none" stroke="#3182F6" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/></svg><b class="pn" style="left:42px;top:96px"></b><b class="pn" style="left:150px;top:56px"></b><b class="pn" style="left:236px;top:18px"></b></div></div></div></div></div><div class="jy-tx"><span>공연 이후</span><b>사진이 우표로 남아요</b><p>콘서트·소모임·여행 사진을 우표 모양으로 모으고, 사진을 찍은 곳은 지도에 남겨요.</p></div></div>
-<div class="jy-c" data-k="2"><div class="jy-ph"><div class="ph sm"><div class="ph-s"><div class="sc"><i class="isl"></i><div class="sc-h">2026년 12월<small>날짜별로 모으고 스탬프를 받아요</small></div><div class="sc-card sc-cal"><span class="wk">일</span><span class="wk">월</span><span class="wk">화</span><span class="wk">수</span><span class="wk">목</span><span class="wk">금</span><span class="wk">토</span><span></span><span></span><span class="dy">1</span><span class="dy">2</span><span class="dy">3</span><span class="dy">4</span><span class="dy hi" style="background:linear-gradient(135deg,#9AA7E8,#5B6FD6)">5</span><span class="dy">6</span><span class="dy">7</span><span class="dy">8</span><span class="dy">9</span><span class="dy">10</span><span class="dy">11</span><span class="dy hi" style="background:linear-gradient(135deg,#F0B6C8,#C26A8A)">12</span><span class="dy hi" style="background:linear-gradient(135deg,#E8C48A,#A8742E)">13</span><span class="dy">14</span><span class="dy">15</span><span class="dy">16</span><span class="dy">17</span><span class="dy">18</span><span class="dy hi" style="background:linear-gradient(135deg,#6F7FD6,#2A3290)">19</span><span class="dy hi sel" style="background:linear-gradient(135deg,#F0C27A,#B4691E)">20</span><span class="dy">21</span><span class="dy">22</span><span class="dy">23</span><span class="dy">24</span><span class="dy">25</span><span class="dy">26</span><span class="dy">27</span><span class="dy">28</span><span class="dy">29</span><span class="dy">30</span><span class="dy">31</span></div><div class="sc-lab">디지털 스탬프</div><div class="sc-sts"><i style="background:linear-gradient(135deg,#D9EAFD,#7FA8F0)"></i><i style="background:linear-gradient(135deg,#E6E2FA,#9B8FEA)"></i><i style="background:linear-gradient(135deg,#FCE4E8,#E88BA5)"></i><i class="more">+1</i><em>4개 모았어요</em></div></div></div></div></div><div class="jy-tx"><span>다음 방문</span><b>다시 열어볼 이유가 생겨요</b><p>날짜별로 모으고 디지털 스탬프를 받아요. 스탬프가 쌓일수록 다음 공연에도 앱을 다시 열어요.</p></div></div>
+<div class="jy-c vis" data-k="0"><div class="jy-ph"><div class="ph lg"><div class="ph-s"><div class="sc"><i class="isl"></i><div class="sc-h">소모임<small>생일카페 · 전시 · 뒷풀이</small></div><div class="sc-ban"><span class="t1">생일카페</span><span class="t2">티켓 인증 팬</span></div><div class="sc-mt"><b>2026 길동 생일카페 투어</b><small>12.20 (일) 11:00 · 서울 마포구 홍대</small><div class="sc-av"><i style="background:#D9EAFD;color:#2F73E0">M</i><i style="background:#FCE4E8;color:#DB5B77">Y</i><i style="background:#D9F2E7;color:#23996F">S</i><em>3 / 8명 확정</em><u>5자리 남음</u></div></div><div class="sc-lab">오늘의 동선</div><div class="sc-tl"><div class="it"><i style="background:linear-gradient(135deg,#FCE4E8,#E6E2FA)"></i><div><small>09:00</small><b>홍길동 생일 플라워샵</b><span>도보 8분</span></div></div><div class="it"><i style="background:linear-gradient(135deg,#FFF1CC,#FCE4E8)"></i><div><small>11:00</small><b>생일카페 입장</b><span>도보 5분</span></div></div></div></div></div></div></div><div class="jy-tx"><span>기능 1 · 한국 여행 중</span><b>소모임</b><p>모임을 올리면 같은 팬이 신청하고, 주최자가 확정해요. 하루 동선도 시간대별로 짜요.</p></div></div>
+<div class="jy-c" data-k="1"><div class="jy-ph"><div class="ph lg"><div class="ph-s"><div class="sc"><i class="isl"></i><div class="sc-h">방한 추억<small>사진이 우표로 남아요</small></div><div class="sc-stamp"><div class="im"><em>KOREA</em><b>SEOUL 2026</b><span>SEOUL<br>12.20</span></div></div><div class="sc-mini"><i class="r1"></i><i class="r2"></i><i class="g1"></i><i class="g2"></i><svg viewBox="0 0 300 150" width="300" height="150"><path d="M60 110 C110 100 140 80 170 70 S230 40 252 34" fill="none" stroke="#3182F6" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/></svg><b class="pn" style="left:42px;top:96px"></b><b class="pn" style="left:150px;top:56px"></b><b class="pn" style="left:236px;top:18px"></b></div><div class="sc-lab">디지털 스탬프</div><div class="sc-sts"><i style="background:linear-gradient(135deg,#D9EAFD,#7FA8F0)"></i><i style="background:linear-gradient(135deg,#E6E2FA,#9B8FEA)"></i><i style="background:linear-gradient(135deg,#FCE4E8,#E88BA5)"></i><i class="more">+1</i><em>4개 모았어요</em></div></div></div></div></div><div class="jy-tx"><span>기능 2 · 여행 이후</span><b>추억 갤러리</b><p>사진은 우표로 남고, 찍은 곳은 지도에, 날짜별 스탬프는 캘린더에 쌓여요. 여행이 끝나도 앱을 열 이유가 생겨요.</p></div></div>
   </div>
   <div class="foot"><span></span><span>00 / 00</span></div>
 </section>
@@ -3529,10 +3525,6 @@ function skipTarget(){
 const isTarget=()=>slides[cur].dataset.id==='target';
 const posSec=$('[data-id=position]');const isPos=()=>slides[cur].dataset.id==='position';
 const solSec=$('[data-id=solution]');const isSol=()=>slides[cur].dataset.id==='solution';
-const adSec=$('[data-id=appday]'),adCs=$$('.ad-c',adSec),adScs=$$('.ad-sc',adSec);let adi=0;
-function adSet(n){adi=Math.max(0,Math.min(adCs.length-1,n));adCs.forEach((c,k)=>c.classList.toggle('on',k===adi));adScs.forEach((c,k)=>c.classList.toggle('on',k===adi))}
-adCs.forEach(c=>c.onclick=()=>adSet(+c.dataset.i));
-const isAd=()=>slides[cur].dataset.id==='appday';
 const jySec=$('[data-id=journey]'),jyCs=$$('.jy-c',jySec);let jyi=0;
 function jySet(n){jyi=Math.max(0,Math.min(jyCs.length-1,n));jyCs.forEach((c,k)=>c.classList.toggle('vis',k<=jyi))}
 const isJy=()=>slides[cur].dataset.id==='journey';
@@ -3580,7 +3572,7 @@ function show(i){i=Math.max(0,Math.min(slides.length-1,i));
   history.replaceState(null,'','#'+(i+1));
   const id=slides[i].dataset.id;
   solSec.classList.remove('x2');posSec.classList.remove('x2');
-  CY.enter(id);kgSet(id);cvVidSet(id);persSet(-1);persEnter(id==='persona');altSet(0);saSet(0);adSet(0);jySet(0);
+  CY.enter(id);kgSet(id);cvVidSet(id);persSet(-1);persEnter(id==='persona');altSet(0);saSet(0);jySet(0);
   $$('.stp',stSec).forEach(el=>el.classList.remove('vis'));$$('.stp .cnt',stSec).forEach(e=>e.textContent='0');sst=0;stSec.dataset.st=0;
   if(id==='stats')setTimeout(()=>{if(isStats()&&sst===0)stSet(0)},30);
   clearTimeout(mkT);mkSec.classList.remove('go','up');$$('[data-id=market] .cnt').forEach(e=>e.textContent='0');
@@ -3594,7 +3586,6 @@ function next(){
   if(isPers()&&psi<3){persSet(psi+1);return}
   if(isAlt()&&alti<alItems.length-1){altSet(alti+1);return}
   if(isSol()&&sai<saItems.length-1){saSet(sai+1);return}
-  if(isAd()&&adi<adCs.length-1){adSet(adi+1);return}
   if(isJy()&&jyi<jyCs.length-1){jySet(jyi+1);return}
   if(isStats()&&sst<ST_MAX){stSet(sst+1);return}
   if(isTarget()&&!tgt.classList.contains('xp')){skipTarget();return}
@@ -3608,7 +3599,6 @@ function prev(){
   if(isPers()&&psi>=0){persSet(psi-1);return}
   if(isAlt()&&alti>0){altSet(alti-1);return}
   if(isSol()&&sai>0){saSet(sai-1);return}
-  if(isAd()&&adi>0){adSet(adi-1);return}
   if(isJy()&&jyi>0){jySet(jyi-1);return}
   if(isTarget()&&tgt.classList.contains('dm')){tgt.classList.remove('dm');$$('.cnt2',tgt).forEach(e=>e.textContent='0');return}
   if(isStats()&&sst>0){stSet(sst-1);return}
