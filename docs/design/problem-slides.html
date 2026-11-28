@@ -478,8 +478,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .tdm.d3::after{content:"";position:absolute;left:50%;bottom:-120px;width:620px;height:300px;margin-left:-310px;border-radius:50%;background:radial-gradient(ellipse 50% 55% at 50% 50%,rgba(96,200,255,.34) 0%,rgba(96,200,255,.11) 50%,rgba(96,200,255,0) 74%);pointer-events:none;z-index:0}
 .mnw .slide.on.tam .tdm.d3::after{animation:mkcy 4.6s ease-in-out .9s infinite}
 /* === 솔루션: 좌 리스트 + 우 사진 프레임(하단 dim 텍스트) === */
-.mnw .sas2 .al-list{width:820px}
-.mnw .sas2 .al-fr{left:1040px;width:720px;height:700px}
+.mnw .sas2 .al-list{top:350px;width:820px}
+.mnw .sas2 .al-fr{top:350px;left:1040px;width:720px;height:640px}
+.mnw .sa-hub{position:absolute;left:160px;top:236px;width:1600px;height:80px;border-radius:999px;display:flex;align-items:center;gap:22px;padding:0 44px;background:radial-gradient(ellipse 74% 160% at 52% -60%,#1E56A5 0%,rgba(16,50,100,.75) 50%,rgba(16,50,100,0) 100%),radial-gradient(ellipse 42% 140% at 104% -30%,rgba(34,92,170,.9) 0%,rgba(34,92,170,0) 100%),#030A17;box-shadow:0 14px 32px rgba(8,32,90,.28)}
+.mnw .sa-hub em{font-style:normal;padding:5px 12px;border-radius:999px;background:#3182F6;color:#fff;font-size:15px;font-weight:700;letter-spacing:.8px}
+.mnw .sa-hub b{font-size:32px;font-weight:700;letter-spacing:-.8px;color:#fff}
+.mnw .sa-hub i{width:1.5px;height:34px;background:rgba(255,255,255,.28)}
+.mnw .sa-hub span{font-size:23px;font-weight:500;letter-spacing:-.4px;color:rgba(255,255,255,.88)}
 .mnw .al-ok{display:flex;align-items:center;gap:20px;margin-top:16px;padding:22px 28px;border-radius:24px;background:radial-gradient(ellipse 74% 120% at 52% -45%,#1E56A5 0%,rgba(16,50,100,.75) 50%,rgba(16,50,100,0) 100%),radial-gradient(ellipse 42% 100% at 104% -20%,rgba(34,92,170,.9) 0%,rgba(34,92,170,0) 100%),#030A17;box-shadow:0 14px 32px rgba(8,32,90,.32)}
 .mnw .al-ok>i{flex:none;width:40px;height:40px;border-radius:50%;background:#3182F6;display:grid;place-items:center}
 .mnw .al-ok>i svg{width:22px;height:22px}
@@ -3203,13 +3208,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   <div class="glowtop"></div>
   <div class="kick rv">솔루션</div>
   <div class="ttl rv" style="--i:1">티켓 인증으로 올린 신뢰 기반으로 솔루션을 제공해요</div>
-  <div class="al-list rv" id="saList" style="--i:2">
-<div class="al-it on" data-i="0"><div class="al-t">공연장 근처 숙소를 못 구하고, 취소·위약금이 걱정돼요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>티켓 인증 후, 공연장별 제휴 숙소를 열어요</p></div></div></div></div>
-<div class="al-it" data-i="1"><div class="al-t">혼자 와서 함께 즐길 사람이 없어요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>티켓 인증된 팬끼리만 매칭돼요</p></div></div></div></div>
-<div class="al-it" data-i="2"><div class="al-t">안내가 한국어뿐이라 입장 줄과 위치를 찾기 어려워요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>티켓 인증 후, 현장 가이드와 부스를 이용해요</p></div></div></div></div>
-<div class="al-it" data-i="3"><div class="al-t">공연이 끝난 밤, 셔틀 대기와 택시 요금에 귀가가 막막해요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>티켓 인증 후, 예약한 시간에 QR로 탑승해요</p></div></div></div></div>
+  <div class="sa-hub rv" style="--i:2"><em>HUB</em><b>티켓 인증</b><i></i><span>실제 참석자임을 확인한 신뢰가 아래 모든 솔루션의 바탕이에요</span></div>
+  <div class="al-list rv" id="saList" style="--i:3">
+<div class="al-it on" data-i="0"><div class="al-t">공연장 근처 숙소를 못 구하고, 취소·위약금이 걱정돼요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>원하는 공연장 근처 숙소를 걱정 없이 예약해요</p></div></div></div></div>
+<div class="al-it" data-i="1"><div class="al-t">혼자 와서 함께 즐길 사람이 없어요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>같은 공연을 보는 팬과 함께 이동하고 즐겨요</p></div></div></div></div>
+<div class="al-it" data-i="2"><div class="al-t">안내가 한국어뿐이라 입장 줄과 위치를 찾기 어려워요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>외국어 안내와 한눈에 보는 지도로 길을 찾아요</p></div></div></div></div>
+<div class="al-it" data-i="3"><div class="al-t">공연이 끝난 밤, 셔틀 대기와 택시 요금에 귀가가 막막해요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>정해진 시간에 편하게 셔틀을 타고 돌아가요</p></div></div></div></div>
   </div>
-  <div class="al-fr rv" style="--i:3"><div class="al-cap">FanStay 솔루션</div>
+  <div class="al-fr rv" style="--i:4"><div class="al-cap">FanStay 솔루션</div>
 <div class="al-grp ph sl on"><img class="al-bgi" src="assets/alt-lobby.jpg" alt="" style="object-position:50% 50%"><div class="sl-tx"><span>핵심 · MVP</span><b>제휴 숙소</b><p>공연장별 제휴 숙소 3~4곳 중에서 골라요</p></div></div>
 <div class="al-grp ph sl"><img class="al-bgi" src="assets/sol-fc3.jpg" alt="" style="object-position:50% 28%"><div class="sl-tx"><span>핵심 · 소규모</span><b>동행 매칭</b><p>인증된 팬끼리 매칭하고, 공개된 자리에서 처음 만나요</p></div></div>
 <div class="al-grp ph sl"><img class="al-bgi" src="assets/sol-fc1.jpg" alt="" style="object-position:50% 30%"><div class="sl-tx"><span>현장 접점</span><b>현장 가이드 · 지도</b><p>풍선 든 가이드가 외국어로 안내하고, 짐 보관·집결지를 한눈에 보여줘요</p></div></div>
