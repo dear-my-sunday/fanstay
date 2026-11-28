@@ -438,24 +438,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .al-tl span{font-size:24px;font-weight:700;letter-spacing:-.4px;color:var(--h2)}
 .mnw .al-nt{font-size:20px;font-weight:600;color:#E5484D;background:rgba(229,72,77,.1);padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .3s ease}
 .mnw .al-grp.on .al-nt{opacity:1;transition:opacity .6s ease .6s}
-.mnw .tam .tmw{position:absolute;left:160px;top:292px;width:1600px;display:flex;flex-direction:column;gap:20px;align-items:center}
-.mnw .tmr{display:grid;grid-template-columns:300px 1fr 1fr;column-gap:24px;align-items:center;height:140px;padding:20px 48px 18px;border-radius:44px;background:var(--soft);position:relative}
-.mnw .tm0{width:1600px;background:#F4F6FA}
-.mnw .tm1{width:1380px;background:#EDF2FB}
-.mnw .tm2{width:1160px;background:#E5EDFA}
-.mnw .tm3{width:940px;background:var(--blue);color:#fff;padding:20px 40px 18px}
-.mnw .tm-n{display:flex;flex-direction:column;gap:6px}
-.mnw .tm-n em{font-style:normal;align-self:flex-start;font-size:18px;font-weight:700;letter-spacing:.2px;color:var(--blue)}
-.mnw .tm-n b{font-size:24px;font-weight:700;letter-spacing:-.4px;color:var(--h1)}
-.mnw .tm-v small{display:block;font-size:16px;font-weight:600;color:var(--label);margin-bottom:2px}
-.mnw .tm-v strong{font-size:44px;font-weight:700;letter-spacing:-1.3px;color:var(--h1);white-space:nowrap}
-.mnw .tm-v:last-of-type strong{font-size:32px;letter-spacing:-.9px}
-.mnw .tm-e{grid-column:1/-1;margin-top:8px;font-size:16px;color:var(--cap);letter-spacing:-.2px}
-.mnw .tm3 .tm-n em,.mnw .tm3 .tm-n b,.mnw .tm3 .tm-v strong{color:#fff}
-.mnw .tm3 .tm-v small,.mnw .tm3 .tm-e{color:rgba(255,255,255,.78)}
-.mnw .tmn{position:absolute;left:160px;right:160px;top:950px;text-align:center;font-size:18px;color:var(--body);letter-spacing:-.2px}
 
-.mnw .al-list,.mnw .al-fr,.mnw .tmr{word-break:keep-all;overflow-wrap:break-word}
+.mnw .al-list,.mnw .al-fr,.mnw .tmd{word-break:keep-all;overflow-wrap:break-word}
+/* === 시장 규모: 반원 돔(TAM > SAM > SOM) === */
+.mnw .tam .tmd{position:absolute;left:260px;top:292px;width:1400px;height:700px;overflow:hidden}
+.mnw .tdm{position:absolute;left:50%;bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;border:1.5px solid rgba(255,255,255,.95);border-bottom:0;transform-origin:50% 100%}
+.mnw .tdm::before{content:"";position:absolute;inset:-22px -22px 0;border-radius:inherit;z-index:-1;filter:blur(22px);opacity:.9}
+.mnw .tdm.d1{width:1400px;height:700px;margin-left:-700px;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(176,208,252,.55) 0%,rgba(176,208,252,0) 100%),linear-gradient(180deg,#F4F7FD 0%,#E4ECFB 55%,#D3E1FA 100%);box-shadow:inset 0 0 70px rgba(150,190,252,.28)}
+.mnw .tdm.d1::before{background:rgba(190,214,252,.5)}
+.mnw .tdm.d2{width:1020px;height:510px;margin-left:-510px;background:radial-gradient(ellipse 66% 74% at 50% 100%,rgba(122,172,250,.5) 0%,rgba(122,172,250,0) 100%),linear-gradient(180deg,#E7EFFD 0%,#D2E1FB 55%,#BCD3F8 100%);box-shadow:inset 0 0 60px rgba(120,170,250,.34),0 0 40px rgba(130,176,250,.28)}
+.mnw .tdm.d2::before{display:none}
+.mnw .tdm.d3{width:620px;height:310px;margin-left:-310px;background:radial-gradient(ellipse 70% 80% at 50% 100%,rgba(70,134,248,.62) 0%,rgba(70,134,248,0) 100%),linear-gradient(180deg,#DCE8FC 0%,#BFD6FA 55%,#A5C6F8 100%);box-shadow:inset 0 0 50px rgba(90,150,250,.38),0 0 36px rgba(100,160,250,.32)}
+.mnw .tdm.d3::before{display:none}
+.mnw .tdm .tdm{position:absolute}
+.mnw .td-t{position:absolute;left:0;right:0;top:26px;text-align:center;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.mnw .td-t em{font-style:normal;font-size:30px;font-weight:700;letter-spacing:-.4px;color:var(--navy)}
+.mnw .td-t em i{font-style:normal;font-size:20px;font-weight:600;color:var(--label);margin-left:12px;letter-spacing:-.2px}
+.mnw .td-t strong{margin-top:8px;font-size:50px;font-weight:700;line-height:1.1;letter-spacing:-1.5px;color:var(--navy)}
+.mnw .td-t strong b{font-weight:600;font-size:24px;letter-spacing:-.3px;margin-left:4px}
+.mnw .td-t span{margin-top:6px;font-size:26px;font-weight:700;letter-spacing:-.5px;color:#2A66C9}
+.mnw .td-t small{margin-top:6px;font-size:17px;font-weight:500;letter-spacing:-.2px;color:var(--body)}
+.mnw .tdm.d3 .td-t{left:30px;right:30px;top:24px}
+.mnw .tdm.d3 .td-t em{font-size:26px}
+.mnw .tdm.d3 .td-t em i{display:block;margin:0;font-size:17px}
+.mnw .tdm.d3 .td-t strong{font-size:40px;margin-top:6px}
+.mnw .tdm.d3 .td-t span{font-size:22px}
+.mnw .tdm.d3 .td-t small{font-size:16px;line-height:1.4}
+.mnw .tam .tmn{position:absolute;right:160px;top:312px;width:420px;text-align:right;font-size:18px;line-height:1.6;color:var(--body);letter-spacing:-.2px}
 @keyframes cvtw{0%,100%{opacity:.15}50%{opacity:1}}
 .mnw .slide.on .cv-stars circle:nth-child(4n){animation:cvtw 3.2s ease-in-out infinite}
 .mnw .slide.on .cv-stars circle:nth-child(4n+1){animation:cvtw 4.6s ease-in-out infinite .8s}
@@ -3133,14 +3142,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   <div class="kick rv">시장 규모</div>
   <div class="ttl rv" style="--i:1">방한 외국인 1,894만 명에서 시작해요</div>
   <div class="sub rv" style="--i:1;top:210px">중국·일본 방한객으로 공략 범위를 좁히고, 공연 목적 방문객 중 일부를 첫 목표로 잡았어요</div>
-  <div class="tmw">
-<div class="tmr tm0 rv" style="--i:2"><div class="tm-n"><em>TAM</em><b>전체 시장</b></div><div class="tm-v"><small>인원</small><strong>1,894만 명</strong></div><div class="tm-v"><small>금액(매출 환산)</small><strong>약 1조 원</strong></div><div class="tm-e">2025년 방한 외래관광객 전체 (한국관광공사)</div></div>
-<div class="tmr tm1 rv" style="--i:3"><div class="tm-n"><em>SAM</em><b>공략 가능 시장</b></div><div class="tm-v"><small>인원</small><strong>913만 명</strong></div><div class="tm-v"><small>금액(매출 환산)</small><strong>약 4,839억 원</strong></div><div class="tm-e">중국 548만 + 일본 365만 · TAM의 48.2%</div></div>
-<div class="tmr tm2 rv" style="--i:4"><div class="tm-n"><em>공연 방문</em><b>공연 목적 방문</b></div><div class="tm-v"><small>인원</small><strong>45.7만 명</strong></div><div class="tm-v"><small>금액(매출 환산)</small><strong>약 242억 원</strong></div><div class="tm-e">SAM의 5% (팀 가정)</div></div>
-<div class="tmr tm3 rv" style="--i:5"><div class="tm-n"><em>SOM</em><b>확보 가능 시장</b></div><div class="tm-v"><small>인원</small><strong>약 1.4만 명/년</strong></div><div class="tm-v"><small>금액(매출 환산)</small><strong>약 7.3억 원/년</strong></div><div class="tm-e">공연 목적 방문의 3% (팀 가정)</div></div>
+  <div class="tmd">
+    <div class="tdm d1 rv" style="--i:2"><div class="td-t"><em>TAM<i>전체 시장</i></em><strong>1,894만 명</strong><span>약 1조 원</span><small>2025년 방한 외래관광객 전체</small></div>
+      <div class="tdm d2 rv" style="--i:4"><div class="td-t"><em>SAM<i>공략 가능 시장</i></em><strong>913만 명</strong><span>약 4,839억 원</span><small>중국 548만 + 일본 365만 · TAM의 48.2%</small></div>
+        <div class="tdm d3 rv" style="--i:6"><div class="td-t"><em>SOM<i>확보 가능 시장</i></em><strong>약 1.4만 명<b>/년</b></strong><span>약 7.3억 원/년</span><small>공연 목적 방문 45.7만 명(SAM의 5%) 중 3% · 팀 가정</small></div></div>
+      </div>
+    </div>
   </div>
-  <div class="tmn rv" style="--i:6">1인당 매출 약 5.3만 원 = 셔틀 탑승권 2만 원 + 숙박 수수료 약 3.3만 원 (팀 가정)</div>
-  <div class="foot"><span>방한 외래관광객 수이며 K-POP 팬 수가 아니에요 · 막대 폭은 단계 구분용이에요</span><span>00 / 00</span></div>
+  <div class="tmn rv" style="--i:7">금액은 1인당 매출 약 5.3만 원 기준<br>셔틀 탑승권 2만 원 + 숙박 수수료 약 3.3만 원 (팀 가정)</div>
+  <div class="foot"><span>방한 외래관광객 수이며 K-POP 팬 수가 아니에요 · 원 크기는 단계 구분용이에요</span><span>00 / 00</span></div>
 </section>
 
 <section class="slide dash sol" data-id="solution" data-no="07">
