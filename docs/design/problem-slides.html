@@ -477,34 +477,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 @keyframes tamglow{0%,100%{box-shadow:inset 0 0 70px rgba(150,190,252,.28),0 0 70px 10px rgba(190,214,252,.5)}50%{box-shadow:inset 0 0 70px rgba(150,190,252,.28),0 0 96px 20px rgba(190,214,252,.62)}}
 .mnw .tdm.d3::after{content:"";position:absolute;left:50%;bottom:-120px;width:620px;height:300px;margin-left:-310px;border-radius:50%;background:radial-gradient(ellipse 50% 55% at 50% 50%,rgba(96,200,255,.34) 0%,rgba(96,200,255,.11) 50%,rgba(96,200,255,0) 74%);pointer-events:none;z-index:0}
 .mnw .slide.on.tam .tdm.d3::after{animation:mkcy 4.6s ease-in-out .9s infinite}
-/* === 솔루션: As-is → To-be === */
-.mnw .sas .sa-hub{position:absolute;left:160px;top:236px;width:1600px;height:68px;border-radius:999px;background:var(--blue-100);display:flex;align-items:center;gap:20px;padding:0 36px}
-.mnw .sa-hub small{font-size:16px;font-weight:700;letter-spacing:1px;color:var(--blue)}
-.mnw .sa-hub b{font-size:28px;font-weight:700;letter-spacing:-.5px;color:var(--navy)}
-.mnw .sa-hub span{font-size:20px;font-weight:500;letter-spacing:-.3px;color:var(--body)}
-.mnw .sas .sa-hd{position:absolute;left:160px;top:330px;width:1600px;height:36px}
-.mnw .sa-hd span{position:absolute;top:0;padding:7px 16px;border-radius:999px;font-size:18px;font-weight:700;letter-spacing:-.2px}
-.mnw .sa-hd .a{left:0;background:#EDEFF3;color:var(--label)}
-.mnw .sa-hd .b{left:800px;background:var(--blue);color:#fff}
-.mnw .sas .sa-rows{position:absolute;left:160px;top:384px;width:1600px}
-.mnw .sa-row{position:relative;height:140px;margin-bottom:18px;display:grid;grid-template-columns:690px 110px 800px;align-items:center}
-.mnw .sa-as,.mnw .sa-ar,.mnw .sa-tb{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .6s var(--ease)}
-.mnw .sa-row.vis .sa-as{opacity:1;transform:none}
-.mnw .sa-row.vis .sa-ar{opacity:1;transform:none;transition-delay:.35s}
-.mnw .sa-row.vis .sa-tb{opacity:1;transform:none;transition-delay:.6s}
-.mnw .slide:not(.on).sas .sa-as,.mnw .slide:not(.on).sas .sa-ar,.mnw .slide:not(.on).sas .sa-tb{transition-duration:0s;transition-delay:0s}
-.mnw .sa-as{height:140px;border-radius:32px;background:#F2F4F7;padding:0 32px;display:flex;align-items:center;gap:20px}
-.mnw .sa-as i{flex:none;width:38px;height:38px;border-radius:50%;background:#DDE2EA;color:#6B7585;font-style:normal;font-size:18px;font-weight:700;display:grid;place-items:center}
-.mnw .sa-as p{font-size:26px;font-weight:600;line-height:1.4;letter-spacing:-.5px;color:#5B6574}
-.mnw .sa-ar{justify-self:center}
-.mnw .sa-tb{height:140px;border-radius:32px;background:#fff;box-shadow:0 12px 36px rgba(49,130,246,.16),inset 0 0 0 1.5px rgba(49,130,246,.35);padding:0 32px;display:flex;align-items:center;gap:24px}
-.mnw .sa-ic{flex:none;width:76px;height:76px;border-radius:24px;display:grid;place-items:center}
-.mnw .sa-ic svg{width:40px;height:40px}
-.mnw .sa-t{display:flex;align-items:center;gap:12px}
-.mnw .sa-t b{font-size:30px;font-weight:700;letter-spacing:-.6px;color:var(--navy)}
-.mnw .sa-t em{font-style:normal;padding:4px 12px;border-radius:999px;background:var(--blue-100);color:var(--blue);font-size:16px;font-weight:700}
-.mnw .sa-tx p{margin-top:8px;font-size:21px;line-height:1.45;letter-spacing:-.3px;color:var(--body)}
-.mnw .sas .sa-rows,.mnw .sas .sa-hub{word-break:keep-all}
+/* === 솔루션: 좌 리스트 + 우 사진 프레임(하단 dim 텍스트) === */
+.mnw .sas2 .al-list{width:820px}
+.mnw .sas2 .al-fr{left:1040px;width:720px;height:700px}
+.mnw .al-ok{display:flex;align-items:center;gap:20px;margin-top:16px;padding:22px 28px;border-radius:24px;background:radial-gradient(ellipse 74% 120% at 52% -45%,#1E56A5 0%,rgba(16,50,100,.75) 50%,rgba(16,50,100,0) 100%),radial-gradient(ellipse 42% 100% at 104% -20%,rgba(34,92,170,.9) 0%,rgba(34,92,170,0) 100%),#030A17;box-shadow:0 14px 32px rgba(8,32,90,.32)}
+.mnw .al-ok>i{flex:none;width:40px;height:40px;border-radius:50%;background:#3182F6;display:grid;place-items:center}
+.mnw .al-ok>i svg{width:22px;height:22px}
+.mnw .al-ok p{font-size:25px;font-weight:600;line-height:1.45;letter-spacing:-.5px;color:#fff}
+.mnw .al-grp.sl::before{display:none}
+.mnw .al-grp.sl::after{z-index:2;background:linear-gradient(180deg,rgba(14,28,56,0) 38%,rgba(14,28,56,.5) 64%,rgba(12,24,50,.88) 100%)}
+.mnw .sl-tx{position:absolute;left:40px;right:40px;bottom:38px;z-index:4}
+.mnw .sl-tx span{display:inline-block;padding:6px 16px;border-radius:999px;background:#fff;color:var(--blue);font-size:18px;font-weight:700}
+.mnw .sl-tx b{display:block;margin-top:16px;font-size:46px;font-weight:700;line-height:1.15;letter-spacing:-1.2px;color:#fff}
+.mnw .sl-tx p{margin-top:10px;font-size:23px;font-weight:500;line-height:1.45;letter-spacing:-.3px;color:rgba(255,255,255,.92)}
+.mnw .sas2 .al-cap{background:rgba(255,255,255,.86)}
 @keyframes cvtw{0%,100%{opacity:.15}50%{opacity:1}}
 .mnw .slide.on .cv-stars circle:nth-child(4n){animation:cvtw 3.2s ease-in-out infinite}
 .mnw .slide.on .cv-stars circle:nth-child(4n+1){animation:cvtw 4.6s ease-in-out infinite .8s}
@@ -3213,17 +3199,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 </div>
 <div class="mnw">
 
-<section class="slide dash sas" data-id="solution" data-no="07">
+<section class="slide dash alt sas2" data-id="solution" data-no="07">
   <div class="glowtop"></div>
   <div class="kick rv">솔루션</div>
-  <div class="ttl rv" style="--i:1">중국·일본 팬의 불편, 티켓 인증 하나로 풀어요</div>
-  <div class="sa-hub rv" style="--i:2"><small>HUB</small><b>티켓 인증</b><span>실제 참석자를 확인하고, 아래 네 가지 불편을 하나의 허브에서 풀어요</span></div>
-  <div class="sa-hd rv" style="--i:3"><span class="a">As-is · 지금은</span><span class="b">To-be · FanStay는</span></div>
-  <div class="sa-rows">
-<div class="sa-row vis" data-k="0"><div class="sa-as"><i>1</i><p>공연장 근처 숙소를 못 구하고, 취소·위약금이 걱정돼요</p></div><svg class="sa-ar" width="110" height="24" viewBox="0 0 110 24" fill="none"><path class="sa-ln" d="M2 12H98" stroke="#AEBBD3" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M92 5l8 7-8 7" stroke="#AEBBD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="sa-tb"><div class="sa-ic" style="background:#D9EAFD"><svg viewBox="0 0 24 24" fill="none" stroke="#2F73E0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></div><div class="sa-tx"><div class="sa-t"><b>제휴 숙소</b><em>핵심 · MVP</em></div><p>공연장별 제휴 숙소 3~4곳 중에서 골라요</p></div></div></div>
-<div class="sa-row" data-k="1"><div class="sa-as"><i>2</i><p>혼자 와서 함께 즐길 사람이 없어요</p></div><svg class="sa-ar" width="110" height="24" viewBox="0 0 110 24" fill="none"><path class="sa-ln" d="M2 12H98" stroke="#AEBBD3" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M92 5l8 7-8 7" stroke="#AEBBD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="sa-tb"><div class="sa-ic" style="background:#E6E2FA"><svg viewBox="0 0 24 24" fill="none" stroke="#6F5FDB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-5.6 6-5.6s6 2 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.7.2 4.5 1.9 4.5 4.6"/></svg></div><div class="sa-tx"><div class="sa-t"><b>동행 매칭</b><em>핵심 · 소규모</em></div><p>티켓 인증된 팬끼리 매칭하고, 공개된 자리에서 만나요</p></div></div></div>
-<div class="sa-row" data-k="2"><div class="sa-as"><i>3</i><p>안내가 한국어뿐이라 입장 줄과 위치를 찾기 어려워요</p></div><svg class="sa-ar" width="110" height="24" viewBox="0 0 110 24" fill="none"><path class="sa-ln" d="M2 12H98" stroke="#AEBBD3" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M92 5l8 7-8 7" stroke="#AEBBD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="sa-tb"><div class="sa-ic" style="background:#D9F2E7"><svg viewBox="0 0 24 24" fill="none" stroke="#23996F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div class="sa-tx"><div class="sa-t"><b>현장 가이드 · 지도</b><em>현장 접점</em></div><p>풍선 든 가이드가 외국어로 안내하고, 짐 보관·집결지를 한눈에 보여줘요</p></div></div></div>
-<div class="sa-row" data-k="3"><div class="sa-as"><i>4</i><p>공연이 끝난 밤, 셔틀 대기와 택시 요금에 귀가가 막막해요</p></div><svg class="sa-ar" width="110" height="24" viewBox="0 0 110 24" fill="none"><path class="sa-ln" d="M2 12H98" stroke="#AEBBD3" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M92 5l8 7-8 7" stroke="#AEBBD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="sa-tb"><div class="sa-ic" style="background:#FFF1CC"><svg viewBox="0 0 24 24" fill="none" stroke="#B97F0B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r=".7"/><circle cx="16" cy="14.5" r=".7"/></svg></div><div class="sa-tx"><div class="sa-t"><b>귀가 셔틀</b><em>핵심 · MVP</em></div><p>종료 후 시간대 예약, QR 탑승 확인, 동승 가이드</p></div></div></div>
+  <div class="ttl rv" style="--i:1">티켓 인증으로 올린 신뢰 기반으로 솔루션을 제공해요</div>
+  <div class="al-list rv" id="saList" style="--i:2">
+<div class="al-it on" data-i="0"><div class="al-t">공연장 근처 숙소를 못 구하고, 취소·위약금이 걱정돼요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>티켓 인증 후, 공연장별 제휴 숙소를 열어요</p></div></div></div></div>
+<div class="al-it" data-i="1"><div class="al-t">혼자 와서 함께 즐길 사람이 없어요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>티켓 인증된 팬끼리만 매칭돼요</p></div></div></div></div>
+<div class="al-it" data-i="2"><div class="al-t">안내가 한국어뿐이라 입장 줄과 위치를 찾기 어려워요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>티켓 인증 후, 현장 가이드와 부스를 이용해요</p></div></div></div></div>
+<div class="al-it" data-i="3"><div class="al-t">공연이 끝난 밤, 셔틀 대기와 택시 요금에 귀가가 막막해요</div><div class="al-b"><div class="al-bi"><div class="al-ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><p>티켓 인증 후, 예약한 시간에 QR로 탑승해요</p></div></div></div></div>
+  </div>
+  <div class="al-fr rv" style="--i:3"><div class="al-cap">FanStay 솔루션</div>
+<div class="al-grp ph sl on"><img class="al-bgi" src="assets/alt-lobby.jpg" alt="" style="object-position:50% 50%"><div class="sl-tx"><span>핵심 · MVP</span><b>제휴 숙소</b><p>공연장별 제휴 숙소 3~4곳 중에서 골라요</p></div></div>
+<div class="al-grp ph sl"><img class="al-bgi" src="assets/sol-fc3.jpg" alt="" style="object-position:50% 28%"><div class="sl-tx"><span>핵심 · 소규모</span><b>동행 매칭</b><p>인증된 팬끼리 매칭하고, 공개된 자리에서 처음 만나요</p></div></div>
+<div class="al-grp ph sl"><img class="al-bgi" src="assets/sol-fc1.jpg" alt="" style="object-position:50% 30%"><div class="sl-tx"><span>현장 접점</span><b>현장 가이드 · 지도</b><p>풍선 든 가이드가 외국어로 안내하고, 짐 보관·집결지를 한눈에 보여줘요</p></div></div>
+<div class="al-grp ph sl"><img class="al-bgi" src="assets/sol-fc4.jpg" alt="" style="object-position:50% 30%"><div class="sl-tx"><span>핵심 · MVP</span><b>귀가 셔틀</b><p>종료 후 시간대 예약, QR 탑승 확인, 동승 가이드</p></div></div>
   </div>
   <div class="foot"><span></span><span>00 / 00</span></div>
 </section>
@@ -3444,8 +3434,9 @@ function skipTarget(){
 const isTarget=()=>slides[cur].dataset.id==='target';
 const posSec=$('[data-id=position]');const isPos=()=>slides[cur].dataset.id==='position';
 const solSec=$('[data-id=solution]');const isSol=()=>slides[cur].dataset.id==='solution';
-const saRows=$$('.sa-row',solSec);let sai=0;
-function saSet(n){sai=Math.max(0,Math.min(saRows.length-1,n));saRows.forEach((r,k)=>r.classList.toggle('vis',k<=sai))}
+const saItems=$$('.al-it',solSec),saGrps=$$('.al-grp',solSec);let sai=0;
+function saSet(n){sai=Math.max(0,Math.min(saItems.length-1,n));saItems.forEach((r,k)=>r.classList.toggle('on',k===sai));saGrps.forEach((g,k)=>g.classList.toggle('on',k===sai))}
+saItems.forEach(r=>r.onclick=()=>saSet(+r.dataset.i));
 const mkSec=$('[data-id=market]');let mkT=0;const isMkt=()=>slides[cur].dataset.id==='market';
 function mkGo(){   // 시장조사: 큰 숫자가 아래로 내려간 뒤 시장 규모·파급·수요가 차례로 나와요
   if(mkSec.classList.contains('go'))return;clearTimeout(mkT);mkSec.classList.add('up','go');
@@ -3500,7 +3491,7 @@ function next(){
   if(CY.next())return;
   if(isPers()&&psi<3){persSet(psi+1);return}
   if(isAlt()&&alti<alItems.length-1){altSet(alti+1);return}
-  if(isSol()&&sai<saRows.length-1){saSet(sai+1);return}
+  if(isSol()&&sai<saItems.length-1){saSet(sai+1);return}
   if(isStats()&&sst<ST_MAX){stSet(sst+1);return}
   if(isTarget()&&!tgt.classList.contains('xp')){skipTarget();return}
   if(isTarget()&&!tgt.classList.contains('dm')){tgt.classList.add('dm');$$('.cnt2',tgt).forEach(e=>setTimeout(()=>{if(tgt.classList.contains('dm'))count(e,+e.dataset.v,+e.dataset.dec)},1150));return}
