@@ -598,29 +598,45 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .ad-sc.on{opacity:1}
 /* 슬라이드 2 */
 .mnw .appd .foot,.mnw .appd .foot span{color:rgba(255,255,255,.62);z-index:6}
-.mnw .ph.lg{width:376px;height:776px;border-radius:56px;padding:8px}
-.mnw .ph.lg .ph-s{width:360px;height:760px;border-radius:48px}
-.mnw .ph.lg .sc{transform:none}
-.mnw .jrn .sc-stamp .im{height:150px;width:120px}
-.mnw .jrn .sc-stamp{padding:12px}
-.mnw .jrn .sc-stamp .im span{display:none}
-.mnw .jrn .sc-stamp .im b{font-size:11px;color:#fff;z-index:2}
-.mnw .jrn .sc-stamp .im em,.mnw .jrn .sc-stamp .im span{z-index:2}
-.mnw .jrn .sc-stamp .im b{font-size:11px}
-.mnw .jrn .sc-stamp .im span{width:36px;height:36px;font-size:7px}
 .mnw .jy-tx p{max-width:500px}
-.mnw .jrn .jy-ln{position:absolute;left:calc(-1*var(--ox,0px));top:0;pointer-events:none}
-.mnw .jrn .jy-cs{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
-.mnw .jy-c{position:absolute;width:580px;opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .9s var(--ease)}
-.mnw .jy-c.vis{opacity:1;transform:none}
-.mnw .jy-c:nth-child(1){left:330px;top:290px}
-.mnw .jy-c:nth-child(2){left:1010px;top:226px}
-.mnw .jy-ph{position:relative;width:376px;height:500px;margin:0 auto;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
-.mnw .jy-ph .ph{box-shadow:0 30px 60px rgba(30,60,140,.22),inset 0 0 0 2px #2B3552}
-.mnw .jy-tx{margin-top:16px;text-align:center;word-break:keep-all}
-.mnw .jy-tx span{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--blue-100);color:var(--blue);font-size:17px;font-weight:700}
-.mnw .jy-tx b{display:block;margin-top:12px;font-size:32px;font-weight:700;letter-spacing:-.8px;color:var(--h1)}
-.mnw .jy-tx p{margin:10px auto 0;max-width:400px;font-size:19px;line-height:1.55;letter-spacing:-.3px;color:var(--body)}
+/* === 앱 기능: 기울어진 폰(실제 폰 이미지 위에 화면을 원근 변환으로 얹음) === */
+.mnw .tp{position:absolute;transition:opacity .7s ease,transform .9s var(--ease),filter .7s ease}
+.mnw .tp img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;filter:drop-shadow(0 40px 50px rgba(20,40,100,.28))}
+.mnw .tp-scr{position:absolute;left:0;top:0;width:360px;height:760px;transform-origin:0 0;z-index:1;overflow:hidden}
+.mnw .tp-scr .sc{transform:none}
+.mnw .tilt .tl-ph{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+.mnw .tilt .tp{top:250px}
+.mnw .tilt .tl-fr .tp{left:1060px;opacity:0;transform:translateY(40px)}
+.mnw .tilt .tl-bk .tp{left:1330px;top:215px;opacity:0;filter:brightness(.97) saturate(.9)}
+.mnw .tilt.mir .tl-fr .tp{left:380px}
+.mnw .tilt.mir .tl-bk .tp{left:210px}
+/* step: 앞 폰 = step, 뒤 폰 = step+1 */
+.mnw .tilt[data-step="0"] .tl-fr .f0,.mnw .tilt[data-step="1"] .tl-fr .f1,.mnw .tilt[data-step="2"] .tl-fr .f2{opacity:1;transform:none}
+.mnw .tilt[data-step="0"] .tl-bk .b1,.mnw .tilt[data-step="1"] .tl-bk .b2{opacity:.55}
+.mnw .tilt:not([data-step]) .tl-fr .f0{opacity:1;transform:none}
+.mnw .tilt:not([data-step]) .tl-bk .b1{opacity:.55}
+.mnw .tilt .tl-tx{position:absolute;left:160px;top:300px;width:560px}
+.mnw .tilt.mir .tl-tx{left:1190px;top:300px;width:560px}
+.mnw .tl-tx .tg{display:inline-block;padding:6px 16px;border-radius:999px;background:var(--blue-100);color:var(--blue);font-size:18px;font-weight:700}
+.mnw .tl-tx p{margin-top:20px;font-size:26px;line-height:1.5;letter-spacing:-.5px;color:var(--h2);word-break:keep-all}
+.mnw .tl-ss{margin-top:40px}
+.mnw .tl-s{display:flex;align-items:center;gap:18px;padding:18px 0;border-top:1px solid rgba(7,25,76,.09);opacity:.38;transition:opacity .5s ease}
+.mnw .tl-s:last-child{border-bottom:1px solid rgba(7,25,76,.09)}
+.mnw .tl-s.on{opacity:1}
+.mnw .tl-s i{flex:none;width:34px;height:34px;border-radius:50%;background:#DDE2EA;color:#6B7585;font-style:normal;font-size:17px;font-weight:700;display:grid;place-items:center;transition:background .5s,color .5s}
+.mnw .tl-s.on i{background:var(--blue);color:#fff}
+.mnw .tl-s span{font-size:26px;font-weight:700;letter-spacing:-.6px;color:var(--h1)}
+.mnw .sc-tl.lgx .it{padding:14px;margin-bottom:12px}
+.mnw .sc-tl.lgx .it>i{width:62px;height:62px}
+.mnw .sc-tl.lgx b{font-size:16px}
+.mnw .sc-rec{border-radius:20px;padding:16px;background:linear-gradient(135deg,#3182F6,#6AA4FF);color:#fff}
+.mnw .sc-rec small{display:block;font-size:11px;opacity:.85;margin-bottom:8px}
+.mnw .sc-rec b{display:block;font-size:17px;line-height:1.45;letter-spacing:-.3px}
+.mnw .sc-stamp.lgx .im{height:300px;width:240px}
+.mnw .sc-mini.lgx{height:330px;margin-top:0}
+.mnw .sc-inf2{margin-top:14px;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 16px rgba(20,30,50,.06)}
+.mnw .sc-inf2 b{display:block;font-size:15px;color:#191F28}
+.mnw .sc-inf2 small{display:block;margin-top:3px;font-size:12px;color:#8B95A1}
 @keyframes cvtw{0%,100%{opacity:.15}50%{opacity:1}}
 .mnw .slide.on .cv-stars circle:nth-child(4n){animation:cvtw 3.2s ease-in-out infinite}
 .mnw .slide.on .cv-stars circle:nth-child(4n+1){animation:cvtw 4.6s ease-in-out infinite .8s}
@@ -3349,15 +3365,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   <div class="foot"><span></span><span>00 / 00</span></div>
 </section>
 
-<section class="slide dash jrn" data-id="journey" data-no="12">
+<section class="slide dash tilt" data-id="journey" data-no="12" data-n="3">
   <div class="glowtop"></div>
-  <div class="kick rv">앱 기능</div>
-  <div class="ttl rv" style="--i:1">공연이 끝나도 여행은 이어져요</div>
-  <svg class="jy-ln" viewBox="0 0 1920 1080" width="1920" height="1080" fill="none"><g stroke="#8FAEE8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 11"><path d="M880 640 C940 640 980 590 1010 540"/></g><g stroke="#8FAEE8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1000 534l14 6-2 15"/></g></svg>
-  <div class="jy-cs">
-<div class="jy-c vis" data-k="0"><div class="jy-ph"><div class="ph lg"><div class="ph-s"><div class="sc"><i class="isl"></i><div class="sc-h">소모임<small>생일카페 · 전시 · 뒷풀이</small></div><div class="sc-ban"><span class="t1">생일카페</span><span class="t2">티켓 인증 팬</span></div><div class="sc-mt"><b>2026 길동 생일카페 투어</b><small>12.20 (일) 11:00 · 서울 마포구 홍대</small><div class="sc-av"><i style="background:#D9EAFD;color:#2F73E0">M</i><i style="background:#FCE4E8;color:#DB5B77">Y</i><i style="background:#D9F2E7;color:#23996F">S</i><em>3 / 8명 확정</em><u>5자리 남음</u></div></div><div class="sc-lab">오늘의 동선</div><div class="sc-tl"><div class="it"><i style="background:linear-gradient(135deg,#FCE4E8,#E6E2FA)"></i><div><small>09:00</small><b>홍길동 생일 플라워샵</b><span>도보 8분</span></div></div><div class="it"><i style="background:linear-gradient(135deg,#FFF1CC,#FCE4E8)"></i><div><small>11:00</small><b>생일카페 입장</b><span>도보 5분</span></div></div></div></div></div></div></div><div class="jy-tx"><span>기능 1 · 한국 여행 중</span><b>소모임</b><p>모임을 올리면 같은 팬이 신청하고, 주최자가 확정해요. 하루 동선도 시간대별로 짜요.</p></div></div>
-<div class="jy-c" data-k="1"><div class="jy-ph"><div class="ph lg"><div class="ph-s"><div class="sc"><i class="isl"></i><div class="sc-h">방한 추억<small>사진이 우표로 남아요</small></div><div class="sc-stamp"><div class="im"><em>KOREA</em><b>SEOUL 2026</b><span>SEOUL<br>12.20</span></div></div><div class="sc-mini"><i class="r1"></i><i class="r2"></i><i class="g1"></i><i class="g2"></i><svg viewBox="0 0 300 150" width="300" height="150"><path d="M60 110 C110 100 140 80 170 70 S230 40 252 34" fill="none" stroke="#3182F6" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/></svg><b class="pn" style="left:42px;top:96px"></b><b class="pn" style="left:150px;top:56px"></b><b class="pn" style="left:236px;top:18px"></b></div><div class="sc-lab">디지털 스탬프</div><div class="sc-sts"><i style="background:linear-gradient(135deg,#D9EAFD,#7FA8F0)"></i><i style="background:linear-gradient(135deg,#E6E2FA,#9B8FEA)"></i><i style="background:linear-gradient(135deg,#FCE4E8,#E88BA5)"></i><i class="more">+1</i><em>4개 모았어요</em></div></div></div></div></div><div class="jy-tx"><span>기능 2 · 여행 이후</span><b>추억 갤러리</b><p>사진은 우표로 남고, 찍은 곳은 지도에, 날짜별 스탬프는 캘린더에 쌓여요. 여행이 끝나도 앱을 열 이유가 생겨요.</p></div></div>
-  </div>
+  <div class="kick rv">앱 기능 · 한국 여행 중</div>
+  <div class="ttl rv" style="--i:1">소모임으로 시작해, 동선으로 이어져요</div>
+  <div class="tl-tx rv" style="--i:2"><span class="tg">기능 1 · 소모임</span><p>같은 아이돌을 좋아하는 팬이 모임을 열고, 신청하고, 함께 움직여요.</p><div class="tl-ss"><div class="tl-s on" data-k="0"><i>1</i><span>모임을 만들고 신청받아요</span></div><div class="tl-s" data-k="1"><i>2</i><span>하루 동선을 시간대별로 짜요</span></div><div class="tl-s" data-k="2"><i>3</i><span>팬들의 선택을 추천받아요</span></div></div></div>
+  <div class="tl-ph rv" style="--i:3"><div class="tl-bk"><div class="tp b0" style="width:374px;height:573px"><div class="tp-scr" style="transform:matrix3d(0.5983025,0.0399414,0,-5.047507e-06,-0.129686,0.6191208,0,2.251297e-05,0,0,1,0,146.6054,67.3671,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">소모임<small>생일카페 · 전시 · 뒷풀이</small></div><div class="sc-ban"><span class="t1">생일카페</span><span class="t2">티켓 인증 팬</span></div><div class="sc-mt"><b>2026 길동 생일카페 투어</b><small>12.20 (일) 11:00 · 서울 마포구 홍대</small><div class="sc-av"><i style="background:#D9EAFD;color:#2F73E0">M</i><i style="background:#FCE4E8;color:#DB5B77">Y</i><i style="background:#D9F2E7;color:#23996F">S</i><em>3 / 8명 확정</em><u>5자리 남음</u></div></div><div class="sc-cta">참여 신청하기</div></div></div><img src="assets/phone-tilt.png" alt=""></div><div class="tp b1" style="width:374px;height:573px"><div class="tp-scr" style="transform:matrix3d(0.5983025,0.0399414,0,-5.047507e-06,-0.129686,0.6191208,0,2.251297e-05,0,0,1,0,146.6054,67.3671,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">오늘의 동선<small>확정된 모임으로 하루를 짜요</small></div><div class="sc-tl lgx"><div class="it"><i style="background:linear-gradient(135deg,#FCE4E8,#E6E2FA)"></i><div><small>09:00</small><b>홍길동 생일 플라워샵</b><span>도보 8분</span></div></div><div class="it"><i style="background:linear-gradient(135deg,#FFF1CC,#FCE4E8)"></i><div><small>11:00</small><b>생일카페 입장</b><span>도보 5분</span></div></div><div class="it"><i style="background:linear-gradient(135deg,#D9EAFD,#E6E2FA)"></i><div><small>14:00</small><b>팬 모임 점심</b><span>도보 6분</span></div></div><div class="it"><i style="background:linear-gradient(135deg,#D9F2E7,#D9EAFD)"></i><div><small>17:00</small><b>전시 관람</b><span>지하철 12분</span></div></div></div></div></div><img src="assets/phone-tilt.png" alt=""></div><div class="tp b2" style="width:374px;height:573px"><div class="tp-scr" style="transform:matrix3d(0.5983025,0.0399414,0,-5.047507e-06,-0.129686,0.6191208,0,2.251297e-05,0,0,1,0,146.6054,67.3671,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">팬들의 선택<small>같은 지역 · 같은 아이돌 모임</small></div><div class="sc-rec"><small>같은 지역 · 같은 아이돌 모임</small><b>‘홍대’에서 ‘홍길동’님의 생일카페에 방문한 팬들은 저녁식사로 ‘상수주택’을 많이 골랐어요!</b></div><div class="sc-lab">저녁 식사 후보</div><div class="sc-card"><div class="sc-row"><div class="sc-ic" style="background:linear-gradient(135deg,#FFF1CC,#F0C27A)"></div><div class="sc-tt"><b>상수주택</b><small>팬들이 가장 많이 선택했어요</small></div></div><div class="sc-row"><div class="sc-ic" style="background:linear-gradient(135deg,#FCE4E8,#F0B6C8)"></div><div class="sc-tt"><b>홍대 파스타 하우스</b><small>도보 6분</small></div></div></div></div></div><img src="assets/phone-tilt.png" alt=""></div></div><div class="tl-fr"><div class="tp f0" style="width:480px;height:735px"><div class="tp-scr" style="transform:matrix3d(0.7670545,0.05120693,0,-5.047507e-06,-0.1662641,0.7937447,0,2.251297e-05,0,0,1,0,187.9557,86.36807,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">소모임<small>생일카페 · 전시 · 뒷풀이</small></div><div class="sc-ban"><span class="t1">생일카페</span><span class="t2">티켓 인증 팬</span></div><div class="sc-mt"><b>2026 길동 생일카페 투어</b><small>12.20 (일) 11:00 · 서울 마포구 홍대</small><div class="sc-av"><i style="background:#D9EAFD;color:#2F73E0">M</i><i style="background:#FCE4E8;color:#DB5B77">Y</i><i style="background:#D9F2E7;color:#23996F">S</i><em>3 / 8명 확정</em><u>5자리 남음</u></div></div><div class="sc-cta">참여 신청하기</div></div></div><img src="assets/phone-tilt.png" alt=""></div><div class="tp f1" style="width:480px;height:735px"><div class="tp-scr" style="transform:matrix3d(0.7670545,0.05120693,0,-5.047507e-06,-0.1662641,0.7937447,0,2.251297e-05,0,0,1,0,187.9557,86.36807,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">오늘의 동선<small>확정된 모임으로 하루를 짜요</small></div><div class="sc-tl lgx"><div class="it"><i style="background:linear-gradient(135deg,#FCE4E8,#E6E2FA)"></i><div><small>09:00</small><b>홍길동 생일 플라워샵</b><span>도보 8분</span></div></div><div class="it"><i style="background:linear-gradient(135deg,#FFF1CC,#FCE4E8)"></i><div><small>11:00</small><b>생일카페 입장</b><span>도보 5분</span></div></div><div class="it"><i style="background:linear-gradient(135deg,#D9EAFD,#E6E2FA)"></i><div><small>14:00</small><b>팬 모임 점심</b><span>도보 6분</span></div></div><div class="it"><i style="background:linear-gradient(135deg,#D9F2E7,#D9EAFD)"></i><div><small>17:00</small><b>전시 관람</b><span>지하철 12분</span></div></div></div></div></div><img src="assets/phone-tilt.png" alt=""></div><div class="tp f2" style="width:480px;height:735px"><div class="tp-scr" style="transform:matrix3d(0.7670545,0.05120693,0,-5.047507e-06,-0.1662641,0.7937447,0,2.251297e-05,0,0,1,0,187.9557,86.36807,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">팬들의 선택<small>같은 지역 · 같은 아이돌 모임</small></div><div class="sc-rec"><small>같은 지역 · 같은 아이돌 모임</small><b>‘홍대’에서 ‘홍길동’님의 생일카페에 방문한 팬들은 저녁식사로 ‘상수주택’을 많이 골랐어요!</b></div><div class="sc-lab">저녁 식사 후보</div><div class="sc-card"><div class="sc-row"><div class="sc-ic" style="background:linear-gradient(135deg,#FFF1CC,#F0C27A)"></div><div class="sc-tt"><b>상수주택</b><small>팬들이 가장 많이 선택했어요</small></div></div><div class="sc-row"><div class="sc-ic" style="background:linear-gradient(135deg,#FCE4E8,#F0B6C8)"></div><div class="sc-tt"><b>홍대 파스타 하우스</b><small>도보 6분</small></div></div></div></div></div><img src="assets/phone-tilt.png" alt=""></div></div></div>
+  <div class="foot"><span></span><span>00 / 00</span></div>
+</section>
+
+<section class="slide dash tilt mir" data-id="journey2" data-no="13" data-n="3">
+  <div class="glowtop"></div>
+  <div class="kick rv">앱 기능 · 여행 이후</div>
+  <div class="ttl rv" style="--i:1">여행이 끝나도 앱을 열 이유를 만들어요</div>
+  <div class="tl-tx rv" style="--i:2"><span class="tg">기능 2 · 추억 갤러리</span><p>콘서트·소모임·여행 사진이 우표로 쌓이고, 다음 방한에도 앱을 다시 열어요.</p><div class="tl-ss"><div class="tl-s on" data-k="0"><i>1</i><span>사진을 우표로 꾸며요</span></div><div class="tl-s" data-k="1"><i>2</i><span>찍은 곳을 지도에 남겨요</span></div><div class="tl-s" data-k="2"><i>3</i><span>날짜별로 모으고 스탬프를 받아요</span></div></div></div>
+  <div class="tl-ph rv" style="--i:3"><div class="tl-bk"><div class="tp b0" style="width:374px;height:573px"><div class="tp-scr" style="transform:matrix3d(0.6012849,-0.04001411,0,5.056696e-06,0.1383663,0.6202479,0,2.255395e-05,0,0,1,0,11.7467,81.89481,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">방한 추억<small>사진이 우표로 남아요</small></div><div class="sc-stamp lgx"><div class="im"><em>KOREA</em><b>SEOUL 2026</b><span>SEOUL<br>12.20</span></div></div><div class="sc-lab">이번 방한의 우표</div><div class="sc-sts"><i style="background:linear-gradient(135deg,#4A2BA8,#6E3FD0)"></i><i style="background:linear-gradient(135deg,#F0C27A,#B4691E)"></i><i style="background:linear-gradient(135deg,#F0B6C8,#C26A8A)"></i><i class="more">+3</i></div></div></div><img src="assets/phone-tilt-r.png" alt=""></div><div class="tp b1" style="width:374px;height:573px"><div class="tp-scr" style="transform:matrix3d(0.6012849,-0.04001411,0,5.056696e-06,0.1383663,0.6202479,0,2.255395e-05,0,0,1,0,11.7467,81.89481,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">찍은 곳 지도<small>12.20 (일) · 홍대</small></div><div class="sc-mini lgx"><i class="r1"></i><i class="r2"></i><i class="g1"></i><i class="g2"></i><svg viewBox="0 0 300 150" width="320" height="320" preserveAspectRatio="none"><path d="M60 120 C110 105 140 80 170 70 S230 40 252 30" fill="none" stroke="#3182F6" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/></svg><b class="pn" style="left:40px;top:196px"></b><b class="pn" style="left:140px;top:140px"></b><b class="pn" style="left:236px;top:70px"></b></div><div class="sc-inf2"><b>홍대입구역 → 상수</b><small>사진을 찍은 장소 3곳이 우표로 쌓였어요</small></div></div></div><img src="assets/phone-tilt-r.png" alt=""></div><div class="tp b2" style="width:374px;height:573px"><div class="tp-scr" style="transform:matrix3d(0.6012849,-0.04001411,0,5.056696e-06,0.1383663,0.6202479,0,2.255395e-05,0,0,1,0,11.7467,81.89481,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">2026년 12월<small>날짜별로 모으고 스탬프를 받아요</small></div><div class="sc-card sc-cal"><span class="wk">일</span><span class="wk">월</span><span class="wk">화</span><span class="wk">수</span><span class="wk">목</span><span class="wk">금</span><span class="wk">토</span><span></span><span></span><span class="dy">1</span><span class="dy">2</span><span class="dy">3</span><span class="dy">4</span><span class="dy hi" style="background:linear-gradient(135deg,#9AA7E8,#5B6FD6)">5</span><span class="dy">6</span><span class="dy">7</span><span class="dy">8</span><span class="dy">9</span><span class="dy">10</span><span class="dy">11</span><span class="dy hi" style="background:linear-gradient(135deg,#F0B6C8,#C26A8A)">12</span><span class="dy hi" style="background:linear-gradient(135deg,#E8C48A,#A8742E)">13</span><span class="dy">14</span><span class="dy">15</span><span class="dy">16</span><span class="dy">17</span><span class="dy">18</span><span class="dy hi" style="background:linear-gradient(135deg,#6F7FD6,#2A3290)">19</span><span class="dy hi sel" style="background:linear-gradient(135deg,#F0C27A,#B4691E)">20</span><span class="dy">21</span><span class="dy">22</span><span class="dy">23</span><span class="dy">24</span><span class="dy">25</span><span class="dy">26</span><span class="dy">27</span><span class="dy">28</span><span class="dy">29</span><span class="dy">30</span><span class="dy">31</span></div><div class="sc-lab">디지털 스탬프</div><div class="sc-sts"><i style="background:linear-gradient(135deg,#D9EAFD,#7FA8F0)"></i><i style="background:linear-gradient(135deg,#E6E2FA,#9B8FEA)"></i><i style="background:linear-gradient(135deg,#FCE4E8,#E88BA5)"></i><i class="more">+1</i><em>4개 모았어요</em></div></div></div><img src="assets/phone-tilt-r.png" alt=""></div></div><div class="tl-fr"><div class="tp f0" style="width:480px;height:735px"><div class="tp-scr" style="transform:matrix3d(0.7708781,-0.05130014,0,5.056696e-06,0.1773927,0.7951896,0,2.255395e-05,0,0,1,0,15.05987,104.9933,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">방한 추억<small>사진이 우표로 남아요</small></div><div class="sc-stamp lgx"><div class="im"><em>KOREA</em><b>SEOUL 2026</b><span>SEOUL<br>12.20</span></div></div><div class="sc-lab">이번 방한의 우표</div><div class="sc-sts"><i style="background:linear-gradient(135deg,#4A2BA8,#6E3FD0)"></i><i style="background:linear-gradient(135deg,#F0C27A,#B4691E)"></i><i style="background:linear-gradient(135deg,#F0B6C8,#C26A8A)"></i><i class="more">+3</i></div></div></div><img src="assets/phone-tilt-r.png" alt=""></div><div class="tp f1" style="width:480px;height:735px"><div class="tp-scr" style="transform:matrix3d(0.7708781,-0.05130014,0,5.056696e-06,0.1773927,0.7951896,0,2.255395e-05,0,0,1,0,15.05987,104.9933,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">찍은 곳 지도<small>12.20 (일) · 홍대</small></div><div class="sc-mini lgx"><i class="r1"></i><i class="r2"></i><i class="g1"></i><i class="g2"></i><svg viewBox="0 0 300 150" width="320" height="320" preserveAspectRatio="none"><path d="M60 120 C110 105 140 80 170 70 S230 40 252 30" fill="none" stroke="#3182F6" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/></svg><b class="pn" style="left:40px;top:196px"></b><b class="pn" style="left:140px;top:140px"></b><b class="pn" style="left:236px;top:70px"></b></div><div class="sc-inf2"><b>홍대입구역 → 상수</b><small>사진을 찍은 장소 3곳이 우표로 쌓였어요</small></div></div></div><img src="assets/phone-tilt-r.png" alt=""></div><div class="tp f2" style="width:480px;height:735px"><div class="tp-scr" style="transform:matrix3d(0.7708781,-0.05130014,0,5.056696e-06,0.1773927,0.7951896,0,2.255395e-05,0,0,1,0,15.05987,104.9933,0,1)"><div class="sc"><i class="isl"></i><div class="sc-h">2026년 12월<small>날짜별로 모으고 스탬프를 받아요</small></div><div class="sc-card sc-cal"><span class="wk">일</span><span class="wk">월</span><span class="wk">화</span><span class="wk">수</span><span class="wk">목</span><span class="wk">금</span><span class="wk">토</span><span></span><span></span><span class="dy">1</span><span class="dy">2</span><span class="dy">3</span><span class="dy">4</span><span class="dy hi" style="background:linear-gradient(135deg,#9AA7E8,#5B6FD6)">5</span><span class="dy">6</span><span class="dy">7</span><span class="dy">8</span><span class="dy">9</span><span class="dy">10</span><span class="dy">11</span><span class="dy hi" style="background:linear-gradient(135deg,#F0B6C8,#C26A8A)">12</span><span class="dy hi" style="background:linear-gradient(135deg,#E8C48A,#A8742E)">13</span><span class="dy">14</span><span class="dy">15</span><span class="dy">16</span><span class="dy">17</span><span class="dy">18</span><span class="dy hi" style="background:linear-gradient(135deg,#6F7FD6,#2A3290)">19</span><span class="dy hi sel" style="background:linear-gradient(135deg,#F0C27A,#B4691E)">20</span><span class="dy">21</span><span class="dy">22</span><span class="dy">23</span><span class="dy">24</span><span class="dy">25</span><span class="dy">26</span><span class="dy">27</span><span class="dy">28</span><span class="dy">29</span><span class="dy">30</span><span class="dy">31</span></div><div class="sc-lab">디지털 스탬프</div><div class="sc-sts"><i style="background:linear-gradient(135deg,#D9EAFD,#7FA8F0)"></i><i style="background:linear-gradient(135deg,#E6E2FA,#9B8FEA)"></i><i style="background:linear-gradient(135deg,#FCE4E8,#E88BA5)"></i><i class="more">+1</i><em>4개 모았어요</em></div></div></div><img src="assets/phone-tilt-r.png" alt=""></div></div></div>
   <div class="foot"><span></span><span>00 / 00</span></div>
 </section>
 
@@ -3525,9 +3547,9 @@ function skipTarget(){
 const isTarget=()=>slides[cur].dataset.id==='target';
 const posSec=$('[data-id=position]');const isPos=()=>slides[cur].dataset.id==='position';
 const solSec=$('[data-id=solution]');const isSol=()=>slides[cur].dataset.id==='solution';
-const jySec=$('[data-id=journey]'),jyCs=$$('.jy-c',jySec);let jyi=0;
-function jySet(n){jyi=Math.max(0,Math.min(jyCs.length-1,n));jyCs.forEach((c,k)=>c.classList.toggle('vis',k<=jyi))}
-const isJy=()=>slides[cur].dataset.id==='journey';
+const tlSecs=$$('.tilt');const tlSt=new Map(tlSecs.map(x=>[x,0]));
+function tlSet(sec,n){const N=+sec.dataset.n;n=Math.max(0,Math.min(N-1,n));tlSt.set(sec,n);sec.dataset.step=n;$$('.tl-s',sec).forEach((e,k)=>e.classList.toggle('on',k===n))}
+const curTl=()=>slides[cur].classList.contains('tilt')?slides[cur]:null;
 const saItems=$$('.al-it',solSec),saGrps=$$('.al-grp',solSec);let sai=0;
 function saSet(n){sai=Math.max(0,Math.min(saItems.length-1,n));saItems.forEach((r,k)=>r.classList.toggle('on',k===sai));saGrps.forEach((g,k)=>g.classList.toggle('on',k===sai))}
 saItems.forEach(r=>r.onclick=()=>saSet(+r.dataset.i));
@@ -3572,7 +3594,7 @@ function show(i){i=Math.max(0,Math.min(slides.length-1,i));
   history.replaceState(null,'','#'+(i+1));
   const id=slides[i].dataset.id;
   solSec.classList.remove('x2');posSec.classList.remove('x2');
-  CY.enter(id);kgSet(id);cvVidSet(id);persSet(-1);persEnter(id==='persona');altSet(0);saSet(0);jySet(0);
+  CY.enter(id);kgSet(id);cvVidSet(id);persSet(-1);persEnter(id==='persona');altSet(0);saSet(0);tlSecs.forEach(x=>tlSet(x,0));
   $$('.stp',stSec).forEach(el=>el.classList.remove('vis'));$$('.stp .cnt',stSec).forEach(e=>e.textContent='0');sst=0;stSec.dataset.st=0;
   if(id==='stats')setTimeout(()=>{if(isStats()&&sst===0)stSet(0)},30);
   clearTimeout(mkT);mkSec.classList.remove('go','up');$$('[data-id=market] .cnt').forEach(e=>e.textContent='0');
@@ -3586,7 +3608,7 @@ function next(){
   if(isPers()&&psi<3){persSet(psi+1);return}
   if(isAlt()&&alti<alItems.length-1){altSet(alti+1);return}
   if(isSol()&&sai<saItems.length-1){saSet(sai+1);return}
-  if(isJy()&&jyi<jyCs.length-1){jySet(jyi+1);return}
+  {const t=curTl();if(t&&tlSt.get(t)<+t.dataset.n-1){tlSet(t,tlSt.get(t)+1);return}}
   if(isStats()&&sst<ST_MAX){stSet(sst+1);return}
   if(isTarget()&&!tgt.classList.contains('xp')){skipTarget();return}
   if(isTarget()&&!tgt.classList.contains('dm')){tgt.classList.add('dm');$$('.cnt2',tgt).forEach(e=>setTimeout(()=>{if(tgt.classList.contains('dm'))count(e,+e.dataset.v,+e.dataset.dec)},1150));return}
@@ -3599,7 +3621,7 @@ function prev(){
   if(isPers()&&psi>=0){persSet(psi-1);return}
   if(isAlt()&&alti>0){altSet(alti-1);return}
   if(isSol()&&sai>0){saSet(sai-1);return}
-  if(isJy()&&jyi>0){jySet(jyi-1);return}
+  {const t=curTl();if(t&&tlSt.get(t)>0){tlSet(t,tlSt.get(t)-1);return}}
   if(isTarget()&&tgt.classList.contains('dm')){tgt.classList.remove('dm');$$('.cnt2',tgt).forEach(e=>e.textContent='0');return}
   if(isStats()&&sst>0){stSet(sst-1);return}
   if(isPos()&&posSec.classList.contains('x2')){posSec.classList.remove('x2');return}
