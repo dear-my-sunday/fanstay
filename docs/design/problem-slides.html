@@ -716,6 +716,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .tilt .txB{left:1180px;width:600px;opacity:0;transform:translateX(40px);pointer-events:none}
 .mnw .tilt[data-ph="2"] .txA{opacity:0;transform:translateX(-40px);pointer-events:none}
 .mnw .tilt[data-ph="2"] .txB{opacity:1;transform:none;pointer-events:auto}
+/* === 추가 기능 개요(솔루션 → 확장 다리) === */
+.mnw .ovw .ttl{white-space:normal;line-height:1.3}
+.mnw .ovw .ttl em{font-style:normal;color:var(--blue)}
+.mnw .ovw .ov-cs{position:absolute;left:160px;top:410px;width:1600px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.mnw .ov-c{height:520px;border-radius:52px;background:var(--soft);padding:52px 56px;display:flex;flex-direction:column;word-break:keep-all}
+.mnw .ov-c small{font-size:19px;font-weight:600;color:var(--label)}
+.mnw .ov-c b{margin-top:18px;font-size:46px;font-weight:700;letter-spacing:-1.2px;color:var(--h1)}
+.mnw .ov-c p{margin-top:16px;font-size:24px;line-height:1.55;letter-spacing:-.4px;color:var(--body);max-width:640px}
+.mnw .ov-c ul{list-style:none;margin-top:auto;border-top:1px solid rgba(7,25,76,.08);padding-top:28px;display:flex;flex-direction:column;gap:16px}
+.mnw .ov-c li{font-size:26px;font-weight:600;letter-spacing:-.5px;color:var(--h2);padding-left:22px;position:relative}
+.mnw .ov-c li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
 @keyframes cvtw{0%,100%{opacity:.15}50%{opacity:1}}
 .mnw .slide.on .cv-stars circle:nth-child(4n){animation:cvtw 3.2s ease-in-out infinite}
 .mnw .slide.on .cv-stars circle:nth-child(4n+1){animation:cvtw 4.6s ease-in-out infinite .8s}
@@ -3440,6 +3451,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 <div class="al-grp ph sl"><img class="al-bgi" src="assets/sol-fc3.jpg" alt="" style="object-position:50% 58%"><div class="sl-tx"><span>핵심 · 소규모</span><b>동행 매칭</b><p>인증된 팬끼리 매칭하고, 공개된 자리에서 처음 만나요</p></div></div>
 <div class="al-grp ph sl"><img class="al-bgi" src="assets/sol-fc1.jpg" alt="" style="object-position:50% 58%"><div class="sl-tx"><span>현장 접점</span><b>현장 가이드 · 지도</b><p>풍선 든 가이드가 외국어로 안내하고, 짐 보관·집결지를 한눈에 보여줘요</p></div></div>
 <div class="al-grp ph sl"><img class="al-bgi" src="assets/sol-fc4.jpg" alt="" style="object-position:50% 58%"><div class="sl-tx"><span>핵심 · MVP</span><b>귀가 셔틀</b><p>종료 후 시간대 예약, QR 탑승 확인, 동승 가이드</p></div></div>
+  </div>
+  <div class="foot"><span></span><span>00 / 00</span></div>
+</section>
+
+<section class="slide dash ovw" data-id="overview" data-no="12">
+  <div class="glowtop"></div>
+  <div class="kick rv">비전을 위한 추가 기능</div>
+  <div class="ttl rv" style="--i:1">공연 너머의 <em>여행</em>까지<br>두 가지 기능으로 이어요</div>
+  <div class="ov-cs">
+<div class="ov-c rv" style="--i:2"><small>기능 1 · 한국 여행 중</small><b>소모임</b><p>콘서트에서 더 나아가, 방한 팬이 한국을 더 즐겁게 여행하게 해요</p><ul><li>소모임 만들기 · 참여</li><li>시간대별 동선 계획</li><li>팬 동선 데이터 기반 추천</li></ul></div>
+<div class="ov-c rv" style="--i:3"><small>기능 2 · 여행 이후</small><b>추억 갤러리</b><p>한국 여행이 끝나도 앱을 열 이유를 만들어요</p><ul><li>우표 스타일 사진 기록</li><li>추억 지도 · 캘린더 · 컬렉션</li><li>공연 디지털 스탬프 · 공유</li></ul></div>
   </div>
   <div class="foot"><span></span><span>00 / 00</span></div>
 </section>
