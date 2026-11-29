@@ -774,8 +774,38 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .ac-pl u{text-decoration:none;font-size:13px;font-weight:700;color:#14161C;background:#fff;padding:8px 16px;border-radius:999px}
 .mnw .ac-pl u.g{background:rgba(255,255,255,.16);color:#fff}
 .mnw .ac-bg{background-size:cover;background-position:center}
-.mnw .ac-bg .big{font-size:34px;font-weight:800;letter-spacing:-1px;margin-top:2px}
+
 .mnw .ac-bg em{display:block;margin-top:6px;font-style:normal;font-size:13px;color:rgba(255,255,255,.75)}
+/* 단계 카드 확대 */
+.mnw .tl-cd{height:216px;margin-top:20px}
+.mnw .tl-bi{padding:2px 18px 34px 50px}
+.mnw .ac{padding:24px 30px;gap:22px;border-radius:28px;box-shadow:0 14px 32px rgba(30,60,140,.16)}
+.mnw .ac b{font-size:27px;letter-spacing:-.6px}
+.mnw .ac small{font-size:17px;margin-top:5px}
+.mnw .ac-ch{gap:8px;margin-top:14px}
+.mnw .ac-ch u{font-size:16px;padding:6px 14px;gap:6px}
+.mnw .ac-ch u svg{width:16px;height:16px}
+.mnw .ac-ft{margin-top:14px;font-size:18px}
+.mnw .ac-ft em{font-size:16px;gap:6px}
+.mnw .ac-ft em svg{width:19px;height:19px}
+.mnw .ac-th{width:124px;height:124px;border-radius:28px}
+.mnw .ac-dt{gap:16px}
+.mnw .ac-hd{gap:16px}
+.mnw .ac-av{width:68px;height:68px;border-radius:20px}
+.mnw .ac-bt{height:58px;border-radius:18px;font-size:20px}
+.mnw .ac-sm b{font-size:23px}
+.mnw .ac-sm em{font-size:15px;padding:5px 12px}
+.mnw .ac-tl{gap:11px;padding-left:28px}
+.mnw .ac-tl div{font-size:20px;gap:14px}
+.mnw .ac-tl i{left:-28px;width:14px;height:14px;margin-top:-7px}
+.mnw .ac-tl::before{left:6px}
+.mnw .ac-tl span{font-size:17px;min-width:56px}
+.mnw .ac-st{height:170px;margin-left:8px}
+.mnw .ac-pl{gap:10px;margin-top:16px}
+.mnw .ac-pl u{font-size:18px;padding:11px 22px}
+.mnw .ac-bg .bgx{font-size:44px;font-weight:800;letter-spacing:-1.2px;line-height:1.1;margin-top:4px}
+.mnw .ac-bg em{font-size:18px;margin-top:8px}
+.mnw .tilt .tl-it.on .tl-ib{grid-template-rows:1fr}
 @keyframes cvtw{0%,100%{opacity:.15}50%{opacity:1}}
 .mnw .slide.on .cv-stars circle:nth-child(4n){animation:cvtw 3.2s ease-in-out infinite}
 .mnw .slide.on .cv-stars circle:nth-child(4n+1){animation:cvtw 4.6s ease-in-out infinite .8s}
@@ -3525,7 +3555,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   <div class="glowtop"></div>
   <div class="kick rv">앱 기능 · 여행 이후</div>
   <div class="ttl rv" style="--i:1"><span class="ttB">여행이 끝나도 앱을 열 이유를 만들어요</span></div>
-  <div class="tl-tx txB rv" style="--i:2"><div class="tl-ss"><div class="tl-it on" data-g="0"><div class="tl-ih"><i>1</i><b>사진을 우표로 꾸며요</b></div><div class="tl-ib"><div class="tl-bi"><p>콘서트·소모임·여행 사진을 우표 모양으로 모아, 앱을 열 이유를 만들어요.</p><div class="tl-cd"><div class="ac ac-d"><img class="ac-st" src="assets/cr-stamp.jpg" alt=""><div class="ac-l"><small>스탬프 완료</small><b>12월 25일 스탬프</b><div class="ac-pl"><u>공유하기</u><u class="g">사진 저장</u></div></div></div></div></div></div></div><div class="tl-it" data-g="1"><div class="tl-ih"><i>2</i><b>찍은 곳을 지도에 남겨요</b></div><div class="tl-ib"><div class="tl-bi"><p>사진을 찍은 장소가 지도 위 우표로 쌓여, 한국에서의 동선을 되돌아봐요.</p><div class="tl-cd"><div class="ac ac-d ac-bg" style="background-image:linear-gradient(90deg,rgba(8,8,12,.88) 0%,rgba(8,8,12,.35) 55%,rgba(8,8,12,0) 100%),url(assets/cr-map.jpg)"><div class="ac-l"><small>방문한 장소</small><b class="big">4곳</b><em>고척스카이돔 → 잠실 주경기장</em></div></div></div></div></div></div><div class="tl-it" data-g="2"><div class="tl-ih"><i>3</i><b>날짜별로 모으고 스탬프를 받아요</b></div><div class="tl-ib"><div class="tl-bi"><p>공연·소모임 현장에서 디지털 스탬프를 받고, 꾸민 우표는 SNS로 공유해요.</p><div class="tl-cd"><div class="ac ac-d ac-bg" style="background-image:linear-gradient(90deg,rgba(8,8,12,.9) 0%,rgba(8,8,12,.4) 50%,rgba(8,8,12,0) 100%),url(assets/cr-cal.jpg)"><div class="ac-l"><small>2026년 10월</small><b class="big">날짜별 스탬프</b><em>공연 날마다 한 장씩 쌓여요</em></div></div></div></div></div></div></div></div>
+  <div class="tl-tx txB rv" style="--i:2"><div class="tl-ss"><div class="tl-it on" data-g="0"><div class="tl-ih"><i>1</i><b>사진을 우표로 꾸며요</b></div><div class="tl-ib"><div class="tl-bi"><p>콘서트·소모임·여행 사진을 우표 모양으로 모아, 앱을 열 이유를 만들어요.</p><div class="tl-cd"><div class="ac ac-d"><img class="ac-st" src="assets/cr-stamp.jpg" alt=""><div class="ac-l"><small>스탬프 완료</small><b>12월 25일 스탬프</b><div class="ac-pl"><u>공유하기</u><u class="g">사진 저장</u></div></div></div></div></div></div></div><div class="tl-it" data-g="1"><div class="tl-ih"><i>2</i><b>찍은 곳을 지도에 남겨요</b></div><div class="tl-ib"><div class="tl-bi"><p>사진을 찍은 장소가 지도 위 우표로 쌓여, 한국에서의 동선을 되돌아봐요.</p><div class="tl-cd"><div class="ac ac-d ac-bg" style="background-image:linear-gradient(90deg,rgba(8,8,12,.88) 0%,rgba(8,8,12,.35) 55%,rgba(8,8,12,0) 100%),url(assets/cr-map.jpg)"><div class="ac-l"><small>방문한 장소</small><b class="bgx">4곳</b><em>고척스카이돔 → 잠실 주경기장</em></div></div></div></div></div></div><div class="tl-it" data-g="2"><div class="tl-ih"><i>3</i><b>날짜별로 모으고 스탬프를 받아요</b></div><div class="tl-ib"><div class="tl-bi"><p>공연·소모임 현장에서 디지털 스탬프를 받고, 꾸민 우표는 SNS로 공유해요.</p><div class="tl-cd"><div class="ac ac-d ac-bg" style="background-image:linear-gradient(90deg,rgba(8,8,12,.9) 0%,rgba(8,8,12,.4) 50%,rgba(8,8,12,0) 100%),url(assets/cr-cal.jpg)"><div class="ac-l"><small>2026년 10월</small><b class="bgx">날짜별 스탬프</b><em>공연 날마다 한 장씩 쌓여요</em></div></div></div></div></div></div></div></div>
   <div class="tl-ph rv" style="--i:3"><div class="pg pgB"><div class="tp pb" style="width:656px;height:1004px"><div class="tp-scr" style="transform:matrix3d(0.5187918,-0.09197027,0,-6.219892e-06,0.1211224,0.5434231,0,1.187114e-05,0,0,1,0,22.23264,163.0179,0,1)"><div class="scs on"><img class="scimg" src="assets/app-stamp-map.png" alt=""></div><div class="scs"><img class="scimg" src="assets/app-stamp-cal.png" alt=""></div><div class="scs"><img class="scimg" src="assets/app-stamp-sheet.png" alt=""></div></div><img src="assets/phone-tilt-r.png" alt=""></div><div class="tp pf" style="width:820px;height:1255px"><div class="tp-scr" style="transform:matrix3d(0.6484897,-0.1149628,0,-6.219892e-06,0.151403,0.6792789,0,1.187114e-05,0,0,1,0,27.7908,203.7723,0,1)"><div class="scs on"><img class="scimg" src="assets/app-stamp-sheet.png" alt=""></div><div class="scs"><img class="scimg" src="assets/app-stamp-map.png" alt=""></div><div class="scs"><img class="scimg" src="assets/app-stamp-cal.png" alt=""></div></div><img src="assets/phone-tilt-r.png" alt=""></div></div></div>
   <div class="foot"><span></span><span>00 / 00</span></div>
 </section>
