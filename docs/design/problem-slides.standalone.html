@@ -813,11 +813,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .rm-hd h1{margin:10px 0 0;font-size:54px;font-weight:800;letter-spacing:-1.6px;line-height:1.15}
 .mnw .rm-hd p{margin-top:14px;font-size:22px;font-weight:500;letter-spacing:-.3px;color:rgba(255,255,255,.78)}
 .mnw .rm-hd em{font-style:normal;font-weight:700;color:#9EC3FF}
-.mnw .rmp .rm-row{position:absolute;left:100px;top:300px;width:1720px;display:flex;align-items:stretch;gap:0;word-break:keep-all}
+.mnw .rmp .rm-row{position:absolute;left:110px;top:300px;width:1700px;display:flex;align-items:stretch;gap:24px;word-break:keep-all}
 .mnw .rm-p{border-radius:36px;padding:34px 36px;color:#fff;display:flex;flex-direction:column}
-.mnw .rm-p.p1{width:600px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26)}
-.mnw .rm-p.p2{width:430px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
-.mnw .rm-p.p3{width:480px;background:#fff;color:#1C1F25;border:0}
+.mnw .rm-p.p1{width:620px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26)}
+.mnw .rm-p.p2{width:450px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.mnw .rm-p.p3{width:510px;background:#fff;color:#1C1F25;border:0}
 .mnw .rm-k{font-size:17px;font-weight:600;letter-spacing:-.2px;color:rgba(255,255,255,.75)}
 .mnw .p3 .rm-k{color:var(--blue)}
 .mnw .rm-t{margin-top:6px;font-size:54px;font-weight:800;letter-spacing:-1.6px;line-height:1.1}
@@ -830,13 +830,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .rm-p li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7)}
 .mnw .p3 li{color:#36383A}
 .mnw .p3 li::before{background:#B8D3FB}
-.mnw .rm-ck{margin-top:22px;border-radius:24px;background:#fff;color:#1C1F25;padding:18px 20px 12px}
-.mnw .rm-ckh{font-size:16px;font-weight:700;color:#525355;margin-bottom:8px}
-.mnw .rm-ckh em{font-style:normal;margin-left:6px;color:var(--blue)}
-.mnw .rm-cr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEF1F6}
+.mnw .rm-ck{margin-top:22px;border-radius:24px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#fff;padding:18px 20px 12px}
+.mnw .rm-ckh{font-size:16px;font-weight:700;color:rgba(255,255,255,.75);margin-bottom:8px}
+.mnw .rm-ckh em{font-style:normal;margin-left:6px;color:#9EC3FF}
+.mnw .rm-cr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14)}
 .mnw .rm-cr:first-of-type{border-top:0}
-.mnw .rm-cr span{flex:1;font-size:17px;font-weight:600;letter-spacing:-.3px;color:#36383A}
-.mnw .rm-cr b{font-size:19px;font-weight:800;letter-spacing:-.4px;color:#1C1F25}
+.mnw .rm-cr span{flex:1;font-size:17px;font-weight:600;letter-spacing:-.3px;color:rgba(255,255,255,.88)}
+.mnw .rm-cr b{font-size:19px;font-weight:800;letter-spacing:-.4px;color:#fff}
 .mnw .rm-ckx{margin-top:auto;padding-top:18px;font-size:19px;font-weight:700;letter-spacing:-.3px;line-height:1.4}
 .mnw .rm-ckx small{display:block;margin-bottom:4px;font-size:14px;font-weight:600;color:rgba(255,255,255,.65)}
 .mnw .p3 .rm-ckx small{color:var(--blue)}
@@ -3602,9 +3602,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   <div class="rm-hd rv"><small>— 후속 계획 —</small><h1>작게 시작해서, 팬의 하루 전체로 넓혀요</h1><p>다음 단계는 앞 단계의 <em>통과 조건</em>을 모두 채워야 열려요</p></div>
   <div class="rm-row">
     <div class="rm-p p1 rv" style="--i:2"><div class="rm-k">PHASE 1 · 지금~다음 공연</div><div class="rm-t">파일럿</div><div class="rm-g">목표 · 예약 약 1,000건</div><ul><li>서울 주말 공연 1~2회 · 임시 부스</li><li>제휴 숙소 3~4곳 · 승합차 셔틀</li><li>티켓 인증 · 귀가 체크인 · SOS</li></ul><div class="rm-ck"><div class="rm-ckh">통과 조건 <em>5개 모두 충족</em></div><div class="rm-cr"><i><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#3182F6"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>예약 건수</span><b>1,000건</b></div><div class="rm-cr"><i><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#3182F6"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>숙소·귀가 동시 구매</span><b>40% 이상</b></div><div class="rm-cr"><i><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#3182F6"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>동행 매칭 성사</span><b>30% 이상</b></div><div class="rm-cr"><i><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#3182F6"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>귀가 체크인 사용</span><b>70% 이상</b></div><div class="rm-cr"><i><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="11" fill="#3182F6"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>재방문·재구매 의향</span><b>60% 이상</b></div></div></div>
-    <div class="rm-gt rv" style="--i:3"><div class="gc"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><span>5개 지표<br>모두 충족</span></div>
     <div class="rm-p p2 rv" style="--i:4"><div class="rm-k">PHASE 2 · 확장</div><div class="rm-t">확장</div><div class="rm-g">경험을 깊게, 공연장을 넓게</div><ul><li>소모임 · 현지 가이드 · 동선 계획</li><li>현장 번역 가이드 · 길안내</li><li>팬클럽 단체 예약 도구</li><li>생일카페 검색 · 예약</li><li>굿즈 숙소 배송 · 짐 보관</li></ul><div class="rm-ckx"><small>다음 단계 조건</small>공연장 2곳 이상에서<br>같은 구조 재현</div></div>
-    <div class="rm-gt rv" style="--i:5"><div class="gc"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><span>2곳 이상<br>재현</span></div>
     <div class="rm-p p3 rv" style="--i:6"><div class="rm-k">PHASE 3 · 플랫폼</div><div class="rm-t">플랫폼</div><div class="rm-g">팬덤 생활 인프라</div><ul><li>방한 추억 갤러리 · 디지털 스탬프</li><li>동선 데이터 추천 · 가게 제휴</li><li>기획사 · 공연장 제휴</li><li>외국인 AI 투어 · 덕질 내비</li><li>안전귀가 보호자 알림 · 위치 공유</li><li>익명 데이터 제공(B2B)</li></ul><div class="rm-ckx"><small>유지 조건</small>재방문 의향 60% 이상 유지</div></div>
   </div>
   <div class="foot"><span>단계 조건과 지표 수치는 팀 가정이며 검증 전 합의가 필요해요</span><span>00 / 00</span></div>
