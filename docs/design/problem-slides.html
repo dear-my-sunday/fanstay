@@ -3787,7 +3787,7 @@ const isAlt=()=>slides[cur].dataset.id==='alts';
 const cyFr=$('.cyfr');let cyLoaded=false,cyQ=[];
 const isCyApp=()=>slides[cur].dataset.id==='cyapp';
 function cySend(cmd){if(!cyFr)return;if(cyLoaded)cyFr.contentWindow.postMessage({fs:'fsd',cmd},'*');else cyQ.push(cmd)}
-function cyLoad(){if(cyFr&&!cyFr.src){cyFr.addEventListener('load',()=>{cyLoaded=true;cyQ.splice(0).forEach(c=>cySend(c))});cyFr.src=cyFr.dataset.src}}
+function cyLoad(){if(cyFr&&!cyFr.dataset.ld){cyFr.dataset.ld=1;cyFr.addEventListener('load',()=>{cyLoaded=true;cyQ.splice(0).forEach(c=>cySend(c))});const bd=$('#cyDoc');if(bd){cyFr.srcdoc=bd.textContent.replace(/<\\\/script/g,'</script')}else cyFr.src=cyFr.dataset.src}}
 addEventListener('message',e=>{const d=e.data;if(!d||d.fs!=='fsd'||!isCyApp())return;if(d.ev==='end')show(cur+1);else if(d.ev==='start')show(cur-1)});
 /* ===== 이동 ===== */
 const slides=$$('.slide');let cur=0;
