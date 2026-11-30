@@ -837,6 +837,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes txi{from{opacity:0}to{opacity:1}}
 @keyframes tlab{to{fill:#191F28}}
 @keyframes tsp{to{transform:rotate(360deg)}}
+
+/* 떠 있는 카드의 그림자가 네모 영역에서 잘려 튀어나오던 문제 */
+.xa-clip{clip-path:none!important}
+/* 단계 아래 펼쳐지는 카드: 그림자가 들어갈 여백을 주고 그림자는 여백 안에서 끝나게 */
+.sit .tl{padding:12px 44px 48px;margin-left:-44px;margin-right:-44px}
+.sit.on .tl{max-height:330px;margin-top:10px}
+.sit .tl .card{box-shadow:0 14px 36px rgba(20,29,48,.14)}
 </style>
 </head>
 <body>
@@ -1237,6 +1244,8 @@ function cardsRender(){if(SL[cur].id!=='s7')return;
  const prevCard=cardsPrev>=0?CSEQ[cardsPrev][0]:-1,fwd=cardsPrev>=0&&cardsPrev===idx-1&&prevCard===q[0];
  cardsPrev=idx;const tok=++demoTok;
  if(prevCard!==q[0]){hideCur(q[0]);clearOverlays(q[0])}
+ const FIRSTSCR={map1:'map1',map2:'map2',map3:'map3',route:'map3',online:'trans',onsite:'guide',bag:'bag',tile:'bag',pass:'bag'};
+ if(prevCard!==q[0]&&FIRSTSCR[q[1]])setScr(q[0],FIRSTSCR[q[1]]);
  const delay=prevCard!==q[0]?1500:0;
  setTimeout(()=>{if(tok===demoTok&&SL[cur].id==='s7')runBeat(q[1],fwd,tok)},delay)}
 
