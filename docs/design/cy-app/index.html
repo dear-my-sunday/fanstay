@@ -1380,7 +1380,7 @@ SL.forEach(s=>host.appendChild(s));
 document.querySelectorAll('.shot[data-sv]').forEach(sh=>{const d=mkSv(sh.dataset.sv);d.style.top=(sh.dataset.y||0)+'px';sh.appendChild(d)});
 
 const stage=$('#stage');
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`;stage.style.left='50%';stage.style.top='50%'}
+function fit(){const f=Math.min(innerWidth/1920,innerHeight/1080),c=Math.max(innerWidth/1920,innerHeight/1080),s=Math.min(c,f*1.16); /* 화면 비율이 달라도 위아래 빈 띠가 생기지 않게 살짝 키워서 채워요(최대 16%) */stage.style.transform=`scale(${s}) translate(-50%,-50%)`;stage.style.left='50%';stage.style.top='50%'}
 addEventListener('resize',()=>{fit();SC.forEach(S=>sceneRender(S,S.cur,true))});fit();
 let PGO=0,PGT=0;let cur=0,step=0;const pad=n=>String(n).padStart(2,'0');
 function sceneOf(el){return SC.find(S=>S.el===el)}
