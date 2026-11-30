@@ -914,15 +914,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .cyapp{background:#fff}
 .mnw .cyapp .cyfr{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;display:block;pointer-events:none;background:#fff}
 /* === 목차 === */
-.mnw .toc .tc-h{position:absolute;left:160px;top:150px;font-size:64px;font-weight:800;line-height:1.25;letter-spacing:-2.4px;color:var(--h1)}
+.mnw .toc .tc-h{position:absolute;left:160px;top:132px;font-size:72px;font-weight:800;line-height:1.2;letter-spacing:-2.8px;color:var(--h1)}
 .mnw .toc .tc-l{position:absolute;left:760px;right:160px;top:150px}
 .mnw .toc .tc-r{display:flex;align-items:center;gap:36px;height:129px;border-top:1.5px solid #E6E9EF}
 .mnw .toc .tc-r:last-child{border-bottom:1.5px solid #E6E9EF}
 .mnw .toc .tc-r i{font-style:normal;font-size:30px;font-weight:800;letter-spacing:-.5px;color:var(--blue);width:54px}
 .mnw .toc .tc-t{flex:1;display:flex;flex-direction:column;gap:8px;word-break:keep-all}
-.mnw .toc .tc-t b{font-size:40px;font-weight:700;letter-spacing:-1.2px;color:var(--h1)}
-.mnw .toc .tc-t span{font-size:21px;font-weight:500;letter-spacing:-.4px;color:var(--label)}
-.mnw .toc .tc-r em{font-style:normal;font-size:24px;font-weight:700;letter-spacing:-.3px;color:var(--cap);min-width:120px;text-align:right}
+.mnw .toc .tc-t b{font-size:44px;font-weight:700;letter-spacing:-1.2px;color:var(--h1)}
 @keyframes cvtw{0%,100%{opacity:.15}50%{opacity:1}}
 .mnw .slide.on .cv-stars circle:nth-child(4n){animation:cvtw 3.2s ease-in-out infinite}
 .mnw .slide.on .cv-stars circle:nth-child(4n+1){animation:cvtw 4.6s ease-in-out infinite .8s}
@@ -3312,9 +3310,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 
 <section class="slide dash toc" data-id="toc">
   <div class="glowtop"></div>
-  <div class="kick rv">목차</div>
-  <div class="tc-h rv" style="--i:1">오늘 이렇게<br>이야기할게요</div>
-  <div class="tc-l"><div class="tc-r rv" style="--i:2" data-a="kgchart" data-b="target"><i>01</i><div class="tc-t"><b>시장과 타겟</b><span>방한 외국인 팬 시장 · 소비 · 타겟 고객</span></div><em></em></div><div class="tc-r rv" style="--i:3" data-a="persona" data-b="alts"><i>02</i><div class="tc-t"><b>문제 제기</b><span>공연 팬이 겪는 불편과 고객이 쓰는 대안</span></div><em></em></div><div class="tc-r rv" style="--i:4" data-a="position" data-b="tam"><i>03</i><div class="tc-t"><b>포지셔닝과 시장 규모</b><span>우리가 설 자리와 TAM · SAM · SOM</span></div><em></em></div><div class="tc-r rv" style="--i:5" data-a="vision" data-b="cyapp-end"><i>04</i><div class="tc-t"><b>비전과 앱 기능</b><span>티켓 인증으로 시작해 여행까지 챙기는 전담 매니저</span></div><em></em></div><div class="tc-r rv" style="--i:6" data-a="roadmap" data-b="fin"><i>05</i><div class="tc-t"><b>사업 모델과 재무</b><span>후속 계획 · 비즈니스 모델 · 재무 계획</span></div><em></em></div><div class="tc-r rv" style="--i:7" data-a="team" data-b="team"><i>06</i><div class="tc-t"><b>창업팀</b><span>FanStay를 만들어 가는 7PM</span></div><em></em></div></div>
+  <div class="tc-h rv" style="--i:1">목차</div>
+  <div class="tc-l"><div class="tc-r rv" style="--i:2"><i>01</i><div class="tc-t"><b>시장 조사 및 타겟 고객</b></div></div><div class="tc-r rv" style="--i:3"><i>02</i><div class="tc-t"><b>문제 제기</b></div></div><div class="tc-r rv" style="--i:4"><i>03</i><div class="tc-t"><b>고객 대안과 포지셔닝</b></div></div><div class="tc-r rv" style="--i:5"><i>04</i><div class="tc-t"><b>솔루션</b></div></div><div class="tc-r rv" style="--i:6"><i>05</i><div class="tc-t"><b>사업 모델과 재무</b></div></div><div class="tc-r rv" style="--i:7"><i>06</i><div class="tc-t"><b>마치며</b></div></div></div>
   <div class="foot"><span>FanStay · IR-DAY</span><span class="pgn"></span></div>
 </section>
 
@@ -3985,8 +3982,6 @@ return {enter,next:cnext,prev:cprev};
 /* 슬라이드 번호: 전체 장수에 맞춰 푸터의 'NN / NN'을 맞춰요 */
 /* 쪽수: 앱 기능(cy 덱)은 11장짜리라 그 뒤 슬라이드는 10장씩 밀리고, 전체 쪽수도 그만큼 늘어나요 */
 const CYN=11,cyIdx=slides.findIndex(x=>x.dataset.id==='cyapp'),PGTOT=slides.length+(cyIdx>=0?CYN-1:0);
-const pgOf=(id,end)=>{if(id==='cyapp-end')return cyIdx+CYN;const i=slides.findIndex(x=>x.dataset.id===id);return cyIdx>=0&&i>cyIdx?i+CYN:i+1};
-$$('.toc .tc-r').forEach(r=>{const a=pgOf(r.dataset.a),b=pgOf(r.dataset.b),f=n=>String(n).padStart(2,'0');$('em',r).textContent=a===b?f(a):f(a)+' – '+f(b)});
 slides.forEach((sl,i)=>{const n=cyIdx>=0&&i>cyIdx?i+CYN:i+1;$$('.foot span',sl).forEach(sp=>{if(/^\d\d \/ \d\d$/.test(sp.textContent.trim())||sp.classList.contains('pgn'))sp.textContent=String(n).padStart(2,'0')+' / '+PGTOT})});
 const h=parseInt(location.hash.slice(1));show(h>0?h-1:0);
 </script>
