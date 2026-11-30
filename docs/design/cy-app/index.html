@@ -1382,19 +1382,19 @@ document.querySelectorAll('.shot[data-sv]').forEach(sh=>{const d=mkSv(sh.dataset
 const stage=$('#stage');
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`;stage.style.left='50%';stage.style.top='50%'}
 addEventListener('resize',()=>{fit();SC.forEach(S=>sceneRender(S,S.cur,true))});fit();
-let cur=0,step=0;const pad=n=>String(n).padStart(2,'0');
+let PGO=0,PGT=0;let cur=0,step=0;const pad=n=>String(n).padStart(2,'0');
 function sceneOf(el){return SC.find(S=>S.el===el)}
 function render(){
  SL.forEach((s,i)=>{const on=i===cur;s.classList.toggle('on',on);s.dataset.s=on?step:0;const S=sceneOf(s);if(S){if(on){S.target=step;sceneRender(S,step,false)}else{sceneRender(S,0,true)}}});
  if(SL[cur].id==='s_app')appRender(step);if(SL[cur].id==='s_home')homeRender(step);cardsRender();cardsRender();finRender();lazyVid();dkSync();$('#bar').style.width=((cur+(step+1)/ST[cur])/SL.length*100)+'%';
  const last=(SL[cur].classList.contains('xv2')&&step===1)||(SL[cur].classList.contains('mono')&&step>=1)||SL[cur].classList.contains('gp-dark')||SL[cur].classList.contains('fin')||SL[cur].classList.contains('sdark')||SL[cur].classList.contains('hm-d')||SL[cur].id==='s7';$('#nav').classList.toggle('d2',last);$('#pg').classList.toggle('d2',last);
- $('#pg').textContent=pad(cur+1)+' / '+pad(SL.length);try{history.replaceState(null,'','#'+(cur+1)+(step?'.'+step:''))}catch(e){}}
+ $('#pg').textContent=pad(cur+1+PGO)+' / '+pad(PGT||SL.length);try{history.replaceState(null,'','#'+(cur+1)+(step?'.'+step:''))}catch(e){}}
 function go(){const S=sceneOf(SL[cur]);SL.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.dataset.s=i===cur?step:0});
  if(S){S.target=step;if(Math.abs(step-S.cur)>1||!S.el.classList.contains('on')){sceneRender(S,step,true)}else runScene(S);
    S.screens.forEach((n,i)=>{if(n.dataset.live)n.classList.toggle('act',i===step)})}
  if(SL[cur].id==='s_app')appRender(step);if(SL[cur].id==='s_home')homeRender(step);cardsRender();cardsRender();finRender();lazyVid();dkSync();$('#bar').style.width=((cur+(step+1)/ST[cur])/SL.length*100)+'%';
  const last=(SL[cur].classList.contains('xv2')&&step===1)||(SL[cur].classList.contains('mono')&&step>=1)||SL[cur].classList.contains('gp-dark')||SL[cur].classList.contains('fin')||SL[cur].classList.contains('sdark')||SL[cur].classList.contains('hm-d')||SL[cur].id==='s7';$('#nav').classList.toggle('d2',last);$('#pg').classList.toggle('d2',last);
- $('#pg').textContent=pad(cur+1)+' / '+pad(SL.length);try{history.replaceState(null,'','#'+(cur+1)+(step?'.'+step:''))}catch(e){}}
+ $('#pg').textContent=pad(cur+1+PGO)+' / '+pad(PGT||SL.length);try{history.replaceState(null,'','#'+(cur+1)+(step?'.'+step:''))}catch(e){}}
 function enter(){/* new slide: reset scene to step */render()}
 function next(){if(step<ST[cur]-1){step++;go()}else if(cur<SL.length-1){cur++;step=0;enter()}}
 function prev(){if(step>0){step--;go()}else if(cur>0){cur--;step=ST[cur]-1;enter()}}
@@ -1412,6 +1412,7 @@ if(parent!==window){document.documentElement.classList.add('emb');const st=docum
 addEventListener('message',e=>{const d=e.data;if(!d||d.fs!=='fsd')return;
  if(d.cmd==='next'){if(cur>=SL.length-1&&step>=ST[cur]-1)parent.postMessage({fs:'fsd',ev:'end'},'*');else next()}
  else if(d.cmd==='prev'){if(cur<=0&&step<=0)parent.postMessage({fs:'fsd',ev:'start'},'*');else prev()}
+ else if(d.cmd==='pg'){PGO=d.off|0;PGT=d.total|0;$('#pg').textContent=pad(cur+1+PGO)+' / '+pad(PGT||SL.length)}
  else if(d.cmd==='start'){cur=0;step=0;enter()}
  else if(d.cmd==='end'){cur=SL.length-1;step=ST[cur]-1;enter()}});
 </script>

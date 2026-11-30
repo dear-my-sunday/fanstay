@@ -3787,7 +3787,7 @@ const isAlt=()=>slides[cur].dataset.id==='alts';
 const cyFr=$('.cyfr');let cyLoaded=false,cyQ=[];
 const isCyApp=()=>slides[cur].dataset.id==='cyapp';
 function cySend(cmd){if(!cyFr)return;if(cyLoaded)cyFr.contentWindow.postMessage({fs:'fsd',cmd},'*');else cyQ.push(cmd)}
-function cyLoad(){if(cyFr&&!cyFr.dataset.ld){cyFr.dataset.ld=1;cyFr.addEventListener('load',()=>{cyLoaded=true;cyQ.splice(0).forEach(c=>cySend(c))});const bd=$('#cyDoc');if(bd){cyFr.srcdoc=bd.textContent.replace(/<\\\/script/g,'</script')}else cyFr.src=cyFr.dataset.src}}
+function cyLoad(){if(cyFr&&!cyFr.dataset.ld){cyFr.dataset.ld=1;cyFr.addEventListener('load',()=>{cyLoaded=true;cyFr.contentWindow.postMessage({fs:'fsd',cmd:'pg',off:cyIdx,total:PGTOT},'*');cyQ.splice(0).forEach(c=>cySend(c))});const bd=$('#cyDoc');if(bd){cyFr.srcdoc=bd.textContent.replace(/<\\\/script/g,'</script')}else cyFr.src=cyFr.dataset.src}}
 addEventListener('message',e=>{const d=e.data;if(!d||d.fs!=='fsd'||!isCyApp())return;if(d.ev==='end')show(cur+1);else if(d.ev==='start')show(cur-1)});
 /* ===== 이동 ===== */
 const slides=$$('.slide');let cur=0;
@@ -3965,7 +3965,9 @@ function enter(id){
 return {enter,next:cnext,prev:cprev};
 })();
 /* 슬라이드 번호: 전체 장수에 맞춰 푸터의 'NN / NN'을 맞춰요 */
-slides.forEach((sl,i)=>{$$('.foot span',sl).forEach(sp=>{if(/^\d\d \/ \d\d$/.test(sp.textContent.trim())||sp.classList.contains('pgn'))sp.textContent=String(i+1).padStart(2,'0')+' / '+slides.length})});
+/* 쪽수: 앱 기능(cy 덱)은 11장짜리라 그 뒤 슬라이드는 10장씩 밀리고, 전체 쪽수도 그만큼 늘어나요 */
+const CYN=11,cyIdx=slides.findIndex(x=>x.dataset.id==='cyapp'),PGTOT=slides.length+(cyIdx>=0?CYN-1:0);
+slides.forEach((sl,i)=>{const n=cyIdx>=0&&i>cyIdx?i+CYN:i+1;$$('.foot span',sl).forEach(sp=>{if(/^\d\d \/ \d\d$/.test(sp.textContent.trim())||sp.classList.contains('pgn'))sp.textContent=String(n).padStart(2,'0')+' / '+PGTOT})});
 const h=parseInt(location.hash.slice(1));show(h>0?h-1:0);
 </script>
 </body>
