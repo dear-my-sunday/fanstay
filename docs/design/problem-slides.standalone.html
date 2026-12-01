@@ -16,7 +16,7 @@
 html,body{height:100%;overflow:hidden;background:#EDEFF3}
 body{font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;color:var(--h2);-webkit-font-smoothing:antialiased;letter-spacing:-.02em}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
-#stage{position:absolute;left:0;top:0;background:#fff;transform-origin:0 0}
+#stage{position:absolute;left:0;top:0;background:#fff;transform-origin:0 0;overflow:clip}
 .mnw .slide{position:absolute;left:var(--ox,0px);top:var(--oy,0px);width:1920px;height:1080px;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
 .mnw .slide.on{opacity:1;visibility:visible;transition:opacity .4s ease}
 .mnw .kick{position:absolute;left:160px;top:96px;font-size:18px;font-weight:600;color:var(--label);line-height:1.2}
@@ -912,7 +912,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .fnp .fn-r.on .rb i{background:#BFE0FF}
 /* 앱 기능(채연 덱) 삽입: 별도 덱을 그대로 담은 iframe */
 .mnw .cyapp{background:#fff}
-.mnw .cyapp .cyfr{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;display:block;pointer-events:none;background:#fff}
+.mnw .cyapp .cyfr{position:absolute;left:calc(-1*var(--ox,0px));top:calc(-1*var(--oy,0px));width:var(--W,1920px);height:var(--H,1080px);border:0;display:block;pointer-events:none;background:#fff}
 /* === 목차 === */
 .mnw .toc .tc-h{position:absolute;left:160px;top:132px;font-size:72px;font-weight:800;line-height:1.2;letter-spacing:-2.8px;color:var(--h1)}
 .mnw .toc .tc-l{position:absolute;left:760px;right:160px;top:150px}
@@ -3280,7 +3280,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .cyw .mhead .dotl{color:rgba(255,255,255,.8)}
 .cyw .mhead .dotl::before{background:rgba(255,255,255,.8)}
 .mnw,.cyw{display:contents}
-.cyw .slide{inset:auto;left:var(--ox,0px);top:var(--oy,0px);width:1920px;height:1080px;overflow:hidden}
+.cyw .slide{inset:auto;left:var(--ox,0px);top:var(--oy,0px);width:1920px;height:1080px;overflow:visible;clip-path:inset(calc(-1*var(--oy,0px)) calc(-1*var(--ox,0px)))}
+.cyw .slide>.bgx{position:absolute;left:calc(-1*var(--ox,0px));top:calc(-1*var(--oy,0px));width:var(--W,1920px);height:var(--H,1080px);background:inherit;z-index:-1;pointer-events:none}
 /* 비전(xv2): 배경을 슬라이드(1920) 밖 화면 전체 폭/높이까지 확장 */
 .cyw .slide.xv2{overflow:visible;background:transparent}
 .cyw .slide.xv2::before{content:"";position:absolute;left:calc(-1*var(--ox,0px));top:calc(-1*var(--oy,0px));width:var(--W,1920px);height:var(--H,1080px);background:#fff;pointer-events:none}
@@ -3303,8 +3304,9 @@ new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes
 html,body{height:100%;overflow:hidden;background:#EDEFF3}
 body{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;color:var(--ink2);-webkit-font-smoothing:antialiased;letter-spacing:-.02em}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#fff;transform-origin:0 0;overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.12)}
-.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;background:#fff;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0;overflow:clip}
+.slide{position:absolute;inset:auto;left:var(--ox,0px);top:var(--oy,0px);width:1920px;height:1080px;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;background:#fff;overflow:visible;clip-path:inset(calc(-1*var(--oy,0px)) calc(-1*var(--ox,0px)))}
+.slide>.bgx{position:absolute;left:calc(-1*var(--ox,0px));top:calc(-1*var(--oy,0px));width:var(--W,1920px);height:var(--H,1080px);background:inherit;z-index:-1;pointer-events:none}
 .slide.on{opacity:1;visibility:visible;transition:opacity .5s ease}
 .dotl{position:absolute;left:160px;top:96px;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;color:rgba(22,31,46,.61);z-index:5}
 .dotl::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--blue)}
@@ -3754,7 +3756,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gp{background:#fff}
 /* 배경 비디오(음소거·반복) 장표 */
 .gp-dark{background:#000}
-.gp-vid{position:absolute;inset:0;overflow:hidden;background:#000}
+.gp-vid{position:absolute;inset:auto;left:calc(-1*var(--ox,0px));top:calc(-1*var(--oy,0px));width:var(--W,1920px);height:var(--H,1080px);overflow:hidden;background:#000}
 .gp-vid video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transform-origin:0 0;opacity:.0;transition:opacity 1.2s ease}
 .gp-dark.on .gp-vid video{opacity:1}
 .gp-vs{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.58) 38%,rgba(0,0,0,.5) 62%,rgba(0,0,0,.68) 100%)}
@@ -4665,12 +4667,14 @@ SLIDES.end=gslide('s_end',{dot:'FanStay',lines:['팬의 하루,','이것마저�
 function dkSync(){document.querySelectorAll('.shot[data-sv]').forEach(sh=>{const sl=sh.closest('.slide'),idx=[...sl.querySelectorAll('.dkc')].indexOf(sh.closest('.dkc')),on=sl.classList.contains('on')&&(+sl.dataset.s-1)===idx,d=sh.firstElementChild;if(!d)return;d.classList.toggle('cur',on);d.classList.toggle('act',on)})}
 /* assemble */
 const SL=ORDER.map(k=>SLIDES[k]||SLIDES['s_'+k]);const ST=SL.map(s=>+s.dataset.steps||1);
-SL.forEach(s=>host.appendChild(s));
+SL.forEach(s=>{const b=document.createElement('div');b.className='bgx';s.insertBefore(b,s.firstChild);host.appendChild(s)});
 
 document.querySelectorAll('.shot[data-sv]').forEach(sh=>{const d=mkSv(sh.dataset.sv);d.style.top=(sh.dataset.y||0)+'px';sh.appendChild(d)});
 
 const stage=$('#stage');
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`;stage.style.left='50%';stage.style.top='50%'}
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080),W=innerWidth/s,H=innerHeight/s,st=stage.style;
+  st.width=W+'px';st.height=H+'px';st.transform=`scale(${s})`;
+  st.setProperty('--W',W+'px');st.setProperty('--H',H+'px');st.setProperty('--ox',(W-1920)/2+'px');st.setProperty('--oy',(H-1080)/2+'px')}
 addEventListener('resize',()=>{fit();SC.forEach(S=>sceneRender(S,S.cur,true))});fit();
 let PGO=0,PGT=0;let cur=0,step=0;const pad=n=>String(n).padStart(2,'0');
 function sceneOf(el){return SC.find(S=>S.el===el)}
@@ -5138,6 +5142,7 @@ addEventListener('message',e=>{const d=e.data;if(!d||d.fs!=='fsd')return;
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$$('.cyw .slide').forEach(s=>{const b=document.createElement('div');b.className='bgx';s.insertBefore(b,s.firstChild)});
 const stage=$('#stage');
 function fit(){
   const s=Math.min(innerWidth/1920,innerHeight/1080),W=innerWidth/s,H=innerHeight/s,st=stage.style;
