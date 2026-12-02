@@ -934,8 +934,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .cyw .slide.xv2.fill .xv2-l:nth-child(2) i{color:rgba(255,255,255,.86)}
 .cyw .slide.xv2.fill .xv2-l:nth-child(3) i{color:#fff;transition-delay:.55s,0s,0s}
 .cyw .slide.on.xv2.fill .xv2-l:nth-child(3) i{transform:none}
-.cyw .slide.xv2{overflow:visible}
-.cyw .slide.xv2 .xv2-fill{left:calc(-1*var(--ox,0px));right:calc(-1*var(--ox,0px));top:calc(-1*var(--oy,0px));bottom:calc(-1*var(--oy,0px))}
 @keyframes cvtw{0%,100%{opacity:.15}50%{opacity:1}}
 .mnw .slide.on .cv-stars circle:nth-child(4n){animation:cvtw 3.2s ease-in-out infinite}
 .mnw .slide.on .cv-stars circle:nth-child(4n+1){animation:cvtw 4.6s ease-in-out infinite .8s}
@@ -4717,7 +4715,7 @@ const m=location.hash.match(/#(\d+)(?:\.(\d+))?/);if(m){cur=Math.min(SL.length,+
 document.fonts&&document.fonts.ready.then(()=>render());render();
 
 /* ---- 팬스테이 통합 덱 연동: iframe 안에서 방향키·처음/끝을 상위 덱과 주고받아요 ---- */
-if(parent!==window){setInterval(()=>{const a=document.querySelector('.slide.on');if(!a)return;const c=getComputedStyle(a).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'){document.documentElement.style.background=c;document.body.style.background=c}},200);document.documentElement.classList.add('emb');const st=document.createElement('style');st.textContent='.emb #help,.emb #nav{display:none!important}';document.head.appendChild(st)}
+if(parent!==window){document.documentElement.classList.add('emb');const st=document.createElement('style');st.textContent='.emb #help,.emb #nav{display:none!important}';document.head.appendChild(st)}
 addEventListener('message',e=>{const d=e.data;if(!d||d.fs!=='fsd')return;
  if(d.cmd==='next'){if(cur>=SL.length-1&&step>=ST[cur]-1)parent.postMessage({fs:'fsd',ev:'end'},'*');else next()}
  else if(d.cmd==='prev'){if(cur<=0&&step<=0)parent.postMessage({fs:'fsd',ev:'start'},'*');else prev()}
