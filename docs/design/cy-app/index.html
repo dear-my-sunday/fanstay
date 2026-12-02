@@ -13,8 +13,9 @@
 html,body{height:100%;overflow:hidden;background:#EDEFF3}
 body{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;color:var(--ink2);-webkit-font-smoothing:antialiased;letter-spacing:-.02em}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#fff;transform-origin:0 0;overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.12)}
-.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;background:#fff;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0;overflow:clip}
+.slide{position:absolute;inset:auto;left:var(--ox,0px);top:var(--oy,0px);width:1920px;height:1080px;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;background:#fff;overflow:visible;clip-path:inset(calc(-1*var(--oy,0px)) calc(-1*var(--ox,0px)))}
+.slide>.bgx{position:absolute;left:calc(-1*var(--ox,0px));top:calc(-1*var(--oy,0px));width:var(--W,1920px);height:var(--H,1080px);background:inherit;z-index:-1;pointer-events:none}
 .slide.on{opacity:1;visibility:visible;transition:opacity .5s ease}
 .dotl{position:absolute;left:160px;top:96px;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;color:rgba(22,31,46,.61);z-index:5}
 .dotl::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--blue)}
@@ -63,9 +64,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tile.on{opacity:1;transform:none;transition-delay:.25s}
 /* 티켓 인증 완료: 폰 뒤에서 파란 빛이 배경 전체로 번졌다가 사라져요 */
 @property --tr{syntax:'<percentage>';inherits:false;initial-value:0%}
-.tk-glow{position:absolute;inset:0;pointer-events:none;opacity:0;--tr:0%;
- background:radial-gradient(ellipse 52% 100% at 74% 0%,#55BEFF 0%,#4C9DFF 30%,#6DB1FF 54%,rgba(168,210,255,.6) 76%,rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(255,255,255,.4) 100%);
- -webkit-mask-image:radial-gradient(ellipse farthest-corner at 74% 0%,#000 calc(var(--tr) - 34%),transparent var(--tr));mask-image:radial-gradient(ellipse farthest-corner at 74% 0%,#000 calc(var(--tr) - 34%),transparent var(--tr))}
+.tk-glow{--cx:calc(var(--ox,0px) + 1420px);position:absolute;inset:auto;left:calc(-1*var(--ox,0px));top:calc(-1*var(--oy,0px));width:var(--W,1920px);height:var(--H,1080px);pointer-events:none;opacity:0;--tr:0%;
+ background:radial-gradient(ellipse 1000px 100% at var(--cx) 0%,#55BEFF 0%,#4C9DFF 30%,#6DB1FF 54%,rgba(168,210,255,.6) 76%,rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(255,255,255,.4) 100%);
+ -webkit-mask-image:radial-gradient(ellipse farthest-corner at var(--cx) 0%,#000 calc(var(--tr) - 34%),transparent var(--tr));mask-image:radial-gradient(ellipse farthest-corner at var(--cx) 0%,#000 calc(var(--tr) - 34%),transparent var(--tr))}
 .tk-glow.go{animation:tkg 2.4s ease-out both}
 @keyframes tkg{0%{--tr:0%;opacity:1}38%{--tr:78%;opacity:1}52%{--tr:78%;opacity:1}100%{--tr:78%;opacity:0}}
 .tile.fromtop{transform:translateY(-70px) scale(.96);transition:opacity .7s ease,transform 1s cubic-bezier(.22,1,.36,1)}
@@ -464,7 +465,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gp{background:#fff}
 /* 배경 비디오(음소거·반복) 장표 */
 .gp-dark{background:#000}
-.gp-vid{position:absolute;inset:0;overflow:hidden;background:#000}
+.gp-vid{position:absolute;inset:auto;left:calc(-1*var(--ox,0px));top:calc(-1*var(--oy,0px));width:var(--W,1920px);height:var(--H,1080px);overflow:hidden;background:#000}
 .gp-vid video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transform-origin:0 0;opacity:.0;transition:opacity 1.2s ease}
 .gp-dark.on .gp-vid video{opacity:1}
 .gp-vs{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.58) 38%,rgba(0,0,0,.5) 62%,rgba(0,0,0,.68) 100%)}
@@ -737,7 +738,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* 홈: 공연 전은 어두운 배경, 공연 당일은 밝은 하늘색 */
 #s_home{background:linear-gradient(180deg,#232C42 0%,#171E2E 100%);transition:background .9s ease}
-#s_home .hm-bgs{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease;background:linear-gradient(180deg,#7DBEFF 0%,#A6D4FF 42%,#D6EBFF 78%,#EAF5FF 100%)}
+#s_home .hm-bgs{position:absolute;inset:auto;left:calc(-1*var(--ox,0px));top:calc(-1*var(--oy,0px));width:var(--W,1920px);height:var(--H,1080px);opacity:0;transition:opacity 1.3s ease;background:linear-gradient(180deg,#7DBEFF 0%,#A6D4FF 42%,#D6EBFF 78%,#EAF5FF 100%)}
 #s_home.hm-s .hm-bgs{opacity:1}
 #s_home .dotl,#s_home .tx .ttl,#s_home .sit .t,#s_home .sit .d{transition:color .9s ease}
 #s_home .sit,#s_home .list{transition:border-color .9s ease}
@@ -1375,12 +1376,14 @@ SLIDES.end=gslide('s_end',{dot:'FanStay',lines:['팬의 하루,','이것마저�
 function dkSync(){document.querySelectorAll('.shot[data-sv]').forEach(sh=>{const sl=sh.closest('.slide'),idx=[...sl.querySelectorAll('.dkc')].indexOf(sh.closest('.dkc')),on=sl.classList.contains('on')&&(+sl.dataset.s-1)===idx,d=sh.firstElementChild;if(!d)return;d.classList.toggle('cur',on);d.classList.toggle('act',on)})}
 /* assemble */
 const SL=ORDER.map(k=>SLIDES[k]||SLIDES['s_'+k]);const ST=SL.map(s=>+s.dataset.steps||1);
-SL.forEach(s=>host.appendChild(s));
+SL.forEach(s=>{const b=document.createElement('div');b.className='bgx';s.insertBefore(b,s.firstChild);host.appendChild(s)});
 
 document.querySelectorAll('.shot[data-sv]').forEach(sh=>{const d=mkSv(sh.dataset.sv);d.style.top=(sh.dataset.y||0)+'px';sh.appendChild(d)});
 
 const stage=$('#stage');
-function fit(){const f=Math.min(innerWidth/1920,innerHeight/1080),c=Math.max(innerWidth/1920,innerHeight/1080),s=Math.min(c,f*1.16); /* 화면 비율이 달라도 위아래 빈 띠가 생기지 않게 살짝 키워서 채워요(최대 16%) */stage.style.transform=`scale(${s}) translate(-50%,-50%)`;stage.style.left='50%';stage.style.top='50%'}
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080),W=innerWidth/s,H=innerHeight/s,st=stage.style;
+  st.width=W+'px';st.height=H+'px';st.transform=`scale(${s})`;
+  st.setProperty('--W',W+'px');st.setProperty('--H',H+'px');st.setProperty('--ox',(W-1920)/2+'px');st.setProperty('--oy',(H-1080)/2+'px')}
 addEventListener('resize',()=>{fit();SC.forEach(S=>sceneRender(S,S.cur,true))});fit();
 let PGO=0,PGT=0;let cur=0,step=0;const pad=n=>String(n).padStart(2,'0');
 function sceneOf(el){return SC.find(S=>S.el===el)}
