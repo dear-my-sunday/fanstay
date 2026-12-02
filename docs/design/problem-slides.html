@@ -921,6 +921,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mnw .toc .tc-r i{font-style:normal;font-size:30px;font-weight:800;letter-spacing:-.5px;color:var(--blue);width:54px}
 .mnw .toc .tc-t{flex:1;display:flex;flex-direction:column;gap:8px;word-break:keep-all}
 .mnw .toc .tc-t b{font-size:44px;font-weight:700;letter-spacing:-1.2px;color:var(--h1)}
+/* === 비전: 메인 문구 위계(앞 두 줄은 작게, 마지막 줄은 크게) + 배경 좌우 끝까지 === */
+.cyw .slide.xv2 .xv2-h{white-space:nowrap}
+.cyw .slide.xv2 .xv2-l{transition:font-size 1.5s cubic-bezier(.65,0,.35,1)}
+/* 첫 화면: 두 줄만 보이고, 두 줄이 화면 가운데에 오도록 */
+.cyw .slide.xv2:not(.fill) .xv2-h{transform:translateY(74px)}
+.cyw .slide.on.xv2:not(.fill) .xv2-l:nth-child(3) i{transform:translateY(115%);transition-delay:0s}
+/* → 한 번: 위로 올라가며 앞 두 줄은 작아지고, 마지막 줄이 크게 나타나요 */
+.cyw .slide.xv2.fill .xv2-h{transform:translateY(-226px) scale(.84)}
+.cyw .slide.xv2.fill .xv2-l:nth-child(-n+2){font-size:.5em}
+.cyw .slide.xv2.fill .xv2-l:nth-child(1) i{color:rgba(255,255,255,.86)}
+.cyw .slide.xv2.fill .xv2-l:nth-child(2) i{color:rgba(255,255,255,.86)}
+.cyw .slide.xv2.fill .xv2-l:nth-child(3) i{color:#fff;transition-delay:.55s,0s,0s}
+.cyw .slide.on.xv2.fill .xv2-l:nth-child(3) i{transform:none}
+.cyw .slide.xv2{overflow:visible}
+.cyw .slide.xv2 .xv2-fill{left:calc(-1*var(--ox,0px));right:calc(-1*var(--ox,0px));top:calc(-1*var(--oy,0px));bottom:calc(-1*var(--oy,0px))}
 @keyframes cvtw{0%,100%{opacity:.15}50%{opacity:1}}
 .mnw .slide.on .cv-stars circle:nth-child(4n){animation:cvtw 3.2s ease-in-out infinite}
 .mnw .slide.on .cv-stars circle:nth-child(4n+1){animation:cvtw 4.6s ease-in-out infinite .8s}
